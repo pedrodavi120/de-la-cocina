@@ -160,11 +160,34 @@
 .conselhos_container h2,
 .substituicoes_container h2,
 .section_title_row h2 {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--color-primary);
-  margin-bottom: 12px;
+  margin-bottom: 0;
   letter-spacing: -0.5px;
+}
+
+.section_title_with_icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.progress_track {
+  width: 100%;
+  height: 8px;
+  background-color: #E5E7EB;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress_fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), #45824e);
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .visao_geral_container p {

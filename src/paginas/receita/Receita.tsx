@@ -7,7 +7,7 @@ import Carrossel from '../../components/carrossel/Carrossel';
 import YouTubeIframe from '../../components/YoutubeIframe/YoutubeIframe';
 import { Receitas as ReceitaType } from '../../lib/types';
 import { useScrollReveal } from '../../lib/useScrollReveal';
-import { Edit3, Trash2, Clock, Users } from 'lucide-react';
+import { Edit3, Trash2, Clock, Users, ChefHat, Sparkles, RefreshCw, Play, CheckCircle2, Utensils } from 'lucide-react';
 
 export default function Receita() {
   const navigate = useNavigate();
@@ -79,6 +79,10 @@ export default function Receita() {
     setPassosChecados((prev) => ({ ...prev, [index]: !prev[index] }));
   };
 
+  const totalPassos = receita.passos?.length || 0;
+  const passosFeitos = Object.values(passosChecados).filter(Boolean).length;
+  const progresso = totalPassos > 0 ? Math.round((passosFeitos / totalPassos) * 100) : 0;
+
   return (
     <div className={styles.receita_page}>
       <section
@@ -87,7 +91,7 @@ export default function Receita() {
       >
         <div>
           <span className={styles.categoria_breadcrumb}>
-            <Link to="/categorias">Categorias</Link> /{' '}
+            <Link to="/categorias">Categorías</Link> /{' '}
             <Link to={receita.categoria?.path || '#'}>{receita.categoria?.titulo}</Link>
           </span>
           <h1>{receita.nome}</h1>
@@ -124,6 +128,12 @@ export default function Receita() {
             <h3>Raciones</h3>
             <span>{receita.porcoes} {receita.porcoes === 1 ? 'persona' : 'porciones'}</span>
           </div>
+          <div className={styles.divider}></div>
+          <div className={styles.info_col}>
+            <Utensils size={28} strokeWidth={1.75} />
+            <h3>Ingredientes</h3>
+            <span>{receita.ingredientes?.length || 0} items</span>
+          </div>
         </div>
       </section>
 
@@ -131,7 +141,10 @@ export default function Receita() {
         ref={visaoReveal.ref}
         className={`${styles.visao_geral_container} ${visaoReveal.isRevealed ? styles.revealed : styles.hidden}`}
       >
-        <h2>Visión General e Historia</h2>
+        <div className={styles.section_title_with_icon}>
+          <ChefHat size={26} color="var(--color-accent)" />
+          <h2>Visión General e Historia</h2>
+        </div>
         <p>{receita.visaoGeral}</p>
       </section>
 
@@ -140,7 +153,10 @@ export default function Receita() {
           ref={videoReveal.ref}
           className={`${styles.iframe_container} ${videoReveal.isRevealed ? styles.revealed : styles.hidden}`}
         >
-          <h2>Mira un vídeo de la receta</h2>
+          <div className={styles.section_title_with_icon}>
+            <Play size={24} color="var(--color-accent)" />
+            <h2>Mira el vídeo de la preparación</h2>
+          </div>
           <div className={styles.iframe}>
             <YouTubeIframe videoId={receita.videoId} nomeReceita={receita.nome} />
           </div>
@@ -149,7 +165,10 @@ export default function Receita() {
 
       {receita.conselhos && receita.conselhos.length > 0 && (
         <section className={styles.conselhos_container}>
-          <h2>Consejos del Chef</h2>
+          <div className={styles.section_title_with_icon}>
+            <Sparkles size={22} color="var(--color-accent)" />
+            <h2>Consejos del Chef</h2>
+          </div>
           <ul>
             {receita.conselhos.map((conselho, idx) => (
               <li key={idx}>
@@ -165,7 +184,10 @@ export default function Receita() {
         className={`${styles.ingredientes_container} ${ingredientesReveal.isRevealed ? styles.revealed : styles.hidden}`}
       >
         <div className={styles.section_title_row}>
-          <h2>Ingredientes</h2>
+          <div className={styles.section_title_with_icon}>
+            <Utensils size={24} color="var(--color-accent)" />
+            <h2>Ingredientes</h2>
+          </div>
           <span className={styles.interactive_hint}>Haz clic para tachar los que ya tienes listos</span>
         </div>
         <div className={styles.ingrediente_list_container}>
@@ -192,7 +214,10 @@ export default function Receita() {
 
       {receita.substituicoes && receita.substituicoes.length > 0 && (
         <section className={styles.substituicoes_container}>
-          <h2>Sustituciones Posibles</h2>
+          <div className={styles.section_title_with_icon}>
+            <RefreshCw size={22} color="var(--color-accent)" />
+            <h2>Sustituciones Posibles</h2>
+          </div>
           <ul>
             {receita.substituicoes.map((sub, idx) => (
               <li key={idx}>
@@ -208,9 +233,21 @@ export default function Receita() {
         className={`${styles.instrucoes_container} ${instrucoesReveal.isRevealed ? styles.revealed : styles.hidden}`}
       >
         <div className={styles.section_title_row}>
-          <h2>Instrucciones Paso a Paso</h2>
-          <span className={styles.interactive_hint}>Marca los pasos que ya completaste</span>
+          <div className={styles.section_title_with_icon}>
+            <CheckCircle2 size={24} color="var(--color-accent)" />
+            <h2>Instrucciones Paso a Paso</h2>
+          </div>
+          <span className={styles.interactive_hint}>
+            Progreso: {progresso}% ({passosFeitos}/{totalPassos} completados)
+          </span>
         </div>
+
+        {totalPassos > 0 && (
+          <div className={styles.progress_track}>
+            <div className={styles.progress_fill} style={{ width: `${progresso}%` }}></div>
+          </div>
+        )}
+
         <div className={styles.instrucoes_list}>
           {receita.passos.map((passo, i) => {
             const isChecked = !!passosChecados[i];

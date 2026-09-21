@@ -62,11 +62,14 @@ export const decimalParaFracao = (decimal: number): string => {
 };
 
 export const formatarIngrediente = (ingrediente: IngredienteReceita): string => {
-  const { quantidade, medicao, ingrediente: { nome } } = ingrediente;
+  if (!ingrediente) return '';
+  const nome = ingrediente.ingrediente?.nome || 'Ingrediente';
+  const quantidade = Number(ingrediente.quantidade) || 1;
+  const medicao = ingrediente.medicao || 'unidad';
   const medicaoPlural = pluralizeMedicao(medicao, quantidade);
   const quantidadeFormatada = (Number.isInteger(quantidade) || quantidade % 1 === 0)
-  ? quantidade.toString()
-  : decimalParaFracao(quantidade);
+    ? quantidade.toString()
+    : decimalParaFracao(quantidade);
 
   return `${quantidadeFormatada} ${medicaoPlural} de ${nome}`;
 };

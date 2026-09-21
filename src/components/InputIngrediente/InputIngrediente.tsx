@@ -3,67 +3,53 @@ import styles from './inputIngrediente.module.css';
 import { GripVertical, Trash2 } from "lucide-react";
 import { medicoes } from '../../lib/constants';
 
-export default function InputIngrediente ({ ingredientes, ingrediente, onChange, onRemove }) {
-    const [nome, setNome] = useState('');
-    const [quantidade, setQuantidade] = useState(0);
-    const [medicao, setMedicao] = useState('');
+export default function InputIngrediente({ ingredientes, ingrediente, onChange, onRemove }: any) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, field: string) => {
+    const value = e.target.value;
+    onChange(value, ingrediente.id, field);
+  };
 
-    const handleChange = (e, field) => {
-      const value = e.target.value;
-      onChange(value, ingrediente.id, field);
+  return (
+    <div className={styles.input_adicionar_ingrediente}>
+      {/* Botão de reorder */}
+      <button type="button" className={styles.reorder_btn} title="Reordenar">
+        <GripVertical size={18} color="#888888" />
+      </button>
 
-      if (field === 'nome') {
-        setNome(value);
-      } else if (field === 'quantidade') {
-        setQuantidade(value);
-      } else if (field === 'medicao') {
-        setMedicao(value);
-      }
-    };
-  
-    return (
-      <div className={styles.input_adicionar_ingrediente}>
-        {/* Botão de reorder */}
-        <button type="button" className={styles.reorder_btn} title="Reordenar">
-          <GripVertical size={18} color="#888888" />
-        </button>
-  
-        {/* Campo de nome */}
-  
-        {/* Campo de quantidade */}
-        <input
-          type="number"
-          value={ingrediente.quantidade}
-          onChange={(e) => handleChange(e, 'quantidade')}
-          placeholder="Cantidad"
-          className={styles.input_quantidade}
-          required
-        />
-  
-        {/* Campo de medição */}
-        <select
-          value={ingrediente.medicao}
-          onChange={(e) => handleChange(e, 'medicao')}
-          className={styles.input_medicao}
-          required
-        >
-          <option selected disabled value="">Medicion</option>
-          {medicoes.map(medicao => (
-            <option value={medicao}>{medicao}</option>
-          ))}
-        </select>
-  
-        <select
-          value={ingrediente.nome}
-          onChange={(e) => handleChange(e, 'nome')}
-          className={styles.input_produto}
-          required
-        >
-          <option selected disabled value="">Selecione un producto</option>
-          {ingredientes.map(ingrediente => (
-            <option value={ingrediente.nome}>{ingrediente.nome}</option>
-          ))}
-        </select>
+      {/* Campo de quantidade */}
+      <input
+        type="number"
+        value={ingrediente.quantidade}
+        onChange={(e) => handleChange(e, 'quantidade')}
+        placeholder="Cantidad"
+        className={styles.input_quantidade}
+        required
+      />
+
+      {/* Campo de medição */}
+      <select
+        value={ingrediente.medicao}
+        onChange={(e) => handleChange(e, 'medicao')}
+        className={styles.input_medicao}
+        required
+      >
+        <option disabled value="">Medición</option>
+        {medicoes.map((medicao) => (
+          <option key={medicao} value={medicao}>{medicao}</option>
+        ))}
+      </select>
+
+      <select
+        value={ingrediente.nome}
+        onChange={(e) => handleChange(e, 'nome')}
+        className={styles.input_produto}
+        required
+      >
+        <option disabled value="">Selecciona un producto</option>
+        {ingredientes.map((item: any) => (
+          <option key={item.id || item.nome} value={item.nome}>{item.nome}</option>
+        ))}
+      </select>
 
         {/* Botão de remover */}
         <button type="button" className={styles.remove_btn} onClick={() => onRemove(ingrediente.id)} title="Eliminar ingrediente">

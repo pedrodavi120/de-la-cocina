@@ -16,13 +16,18 @@
 .badge_sobre {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   color: var(--color-accent);
   background: var(--color-accent-soft);
-  padding: 4px 12px;
-  border-radius: 20px;
-  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: max-content;
   margin-bottom: 8px;
+  border: 1px solid rgba(46, 88, 52, 0.15);
 }
 
 .textoSecaoUm {

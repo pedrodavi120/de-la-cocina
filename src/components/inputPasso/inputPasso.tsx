@@ -2,12 +2,10 @@ import React, { useState } from 'react'
 import styles from './inputPasso.module.css';
 import { GripVertical, Trash2 } from "lucide-react";
 
-export default function InputPasso({passo, onChange, onRemove}) {
-    const [nome, setNome] = useState('');
-    const handleChange = (e, field) => {
-        setNome(e.target.value);
-        onChange(e.target.value, passo.id, field);
-    }
+export default function InputPasso({ passo, onChange, onRemove }: any) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>, field: string) => {
+    onChange(e.target.value, passo.id, field);
+  };
 
     return (
         <div className={styles.passos_container}>

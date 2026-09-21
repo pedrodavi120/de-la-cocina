@@ -100,6 +100,7 @@
   transition: all 0.25s ease;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
 }
 
 .criar_button:hover {

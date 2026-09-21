@@ -5,6 +5,7 @@ import Receita from '../../components/receita/Receita';
 import styles from './receitas.module.css';
 import { Categoria, Receitas as ReceitaType } from '../../lib/types';
 import { useScrollReveal } from '../../lib/useScrollReveal';
+import { Plus } from 'lucide-react';
 
 export default function Receitas() {
   const location = useLocation();
@@ -74,7 +75,8 @@ export default function Receitas() {
           </div>
           <div className={styles.criar_container}>
             <Link to="/criar-receitas" className={styles.criar_button}>
-              + AGREGAR RECETA
+              <Plus size={16} />
+              <span>AGREGAR RECETA</span>
             </Link>
           </div>
         </div>

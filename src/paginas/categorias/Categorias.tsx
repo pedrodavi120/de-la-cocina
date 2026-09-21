@@ -6,6 +6,7 @@ import Receita from '../../components/receita/Receita';
 import { Receitas } from '../../lib/types';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../lib/useScrollReveal';
+import { UtensilsCrossed, Sparkles } from 'lucide-react';
 
 export default function Categorias() {
   const [receitas, setReceitas] = useState<Receitas[]>([]);
@@ -37,7 +38,10 @@ export default function Categorias() {
         className={`${styles.intro_receitas} ${introReveal.isRevealed ? styles.revealed : styles.hidden}`}
       >
         <div className={styles.title_receitas}>
-          <span className={styles.badge_top}>EXPLORA POR TIPO DE PLATO</span>
+          <span className={styles.badge_top}>
+            <UtensilsCrossed size={14} />
+            EXPLORA POR TIPO DE PLATO
+          </span>
           <h1>Categorías Gastronómicas</h1>
           <p>El sabor de Argentina a un clic: recetas paso a paso y la inspiración perfecta para enriquecer tu mesa.</p>
         </div>

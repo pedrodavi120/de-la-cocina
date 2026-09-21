@@ -3,6 +3,7 @@ import styles from './ingredientes.module.css';
 import imagemDoHeader from '../../assets/imagemDoHeader.jpg';
 import ListagemDeIngredientes from '../../components/listagemDeIngredientes/ListagemDeIngredientes';
 import { useScrollReveal } from '../../lib/useScrollReveal';
+import { Plus } from 'lucide-react';
 
 export default function Ingredientes() {
   const headerReveal = useScrollReveal<HTMLDivElement>();
@@ -26,7 +27,8 @@ export default function Ingredientes() {
       <div className={styles.actionBar}>
         <span className={styles.section_count}>Explora los sabores autóctonos</span>
         <Link to="/criar-ingredientes" id={styles.inserirIngrediente}>
-          + AGREGAR INGREDIENTE
+          <Plus size={16} />
+          <span>AGREGAR INGREDIENTE</span>
         </Link>
       </div>
 

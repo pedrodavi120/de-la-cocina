@@ -77,11 +77,11 @@ export const data = {
       },
       "descricao": "Un guiso tradicional argentino a base de maíz blanco, zapallo y carne, perfecto para días fríos.",
       "ingredientes": [
-        { "ingrediente": { "id": 1, "nome": "Maíz blanco", "imagemURL": "/imagens/ingredientes/maiz_blanco.jpeg" }, "quantidade": 1, "medicao": "taza" },
-        { "ingrediente": { "id": 2, "nome": "Zapallo", "imagemURL": "/imagens/ingredientes/zapallo.jpeg" }, "quantidade": 500, "medicao": "gramo" },
-        { "ingrediente": { "id": 3, "nome": "Carne de cerdo", "imagemURL": "/imagens/ingredientes/carne_de_cerdo.jpeg" }, "quantidade": 300, "medicao": "gramo" },
-        { "ingrediente": { "id": 4, "nome": "Chorizo", "imagemURL": "/imagens/ingredientes/chorizo.jpg" }, "quantidade": 2, "medicao": "unidad" },
-        { "ingrediente": { "id": 5, "nome": "Cebolla", "imagemURL": "/imagens/ingredientes/cebolla.jpg" }, "quantidade": 1, "medicao": "unidad" }
+        { "ingrediente": { "id": 1, "nome": "Maíz blanco", "imagemURL": "/imagens/ingredientes/maiz_blanco.jpeg", "path": "/ingrediente/maz_blanco216086" }, "quantidade": 1, "medicao": "taza" },
+        { "ingrediente": { "id": 2, "nome": "Zapallo", "imagemURL": "/imagens/ingredientes/zapallo.jpeg", "path": "/ingrediente/zapallo574348" }, "quantidade": 500, "medicao": "gramo" },
+        { "ingrediente": { "id": 3, "nome": "Carne de cerdo", "imagemURL": "/imagens/ingredientes/carne_de_cerdo.jpeg", "path": "/ingrediente/carne_de_cerdo639480" }, "quantidade": 300, "medicao": "gramo" },
+        { "ingrediente": { "id": 4, "nome": "Chorizo", "imagemURL": "/imagens/ingredientes/chorizo.jpg", "path": "/ingrediente/chorizo560526" }, "quantidade": 2, "medicao": "unidad" },
+        { "ingrediente": { "id": 5, "nome": "Cebolla", "imagemURL": "/imagens/ingredientes/cebolla.jpg", "path": "/ingrediente/cebolla856410" }, "quantidade": 1, "medicao": "unidad" }
       ],
       "imagensURL": ["/imagens/receitas/locro-criollo.png"],
       "tempoDePreparacao": "02:00:00",
@@ -118,11 +118,11 @@ export const data = {
       },
       "descricao": "Empanadas argentinas clásicas con relleno de carne y condimentos tradicionales.",
       "ingredientes": [
-        { "ingrediente": { "id": 6, "nome": "Carne molida", "imagemURL": "/imagens/ingredientes/carne_molida.jpeg" }, "quantidade": 500, "medicao": "gramo" },
-        { "ingrediente": { "id": 5, "nome": "Cebolla", "imagemURL": "/imagens/ingredientes/cebolla.jpg" }, "quantidade": 2, "medicao": "unidad" },
-        { "ingrediente": { "id": 7, "nome": "Aceitunas verdes", "imagemURL": "/imagens/ingredientes/aceituna.jpeg" }, "quantidade": 100, "medicao": "gramo" },
-        { "ingrediente": { "id": 8, "nome": "Tapas para empanadas", "imagemURL": "/imagens/ingredientes/tapas_para_empanadas.jpeg" }, "quantidade": 12, "medicao": "unidad" },
-        { "ingrediente": { "id": 9, "nome": "Comino", "imagemURL": "/imagens/ingredientes/comino.jpeg" }, "quantidade": 1, "medicao": "cucharadita" }
+        { "ingrediente": { "id": 6, "nome": "Carne molida", "imagemURL": "/imagens/ingredientes/carne_molida.jpeg", "path": "/ingrediente/carne_molida167778" }, "quantidade": 500, "medicao": "gramo" },
+        { "ingrediente": { "id": 5, "nome": "Cebolla", "imagemURL": "/imagens/ingredientes/cebolla.jpg", "path": "/ingrediente/cebolla856410" }, "quantidade": 2, "medicao": "unidad" },
+        { "ingrediente": { "id": 7, "nome": "Aceitunas verdes", "imagemURL": "/imagens/ingredientes/aceituna.jpeg", "path": "/ingrediente/aceitunas_verdes574358" }, "quantidade": 100, "medicao": "gramo" },
+        { "ingrediente": { "id": 8, "nome": "Tapas para empanadas", "imagemURL": "/imagens/ingredientes/tapas_para_empanadas.jpeg", "path": "/ingrediente/tapas_para_empanadas309469" }, "quantidade": 12, "medicao": "unidad" },
+        { "ingrediente": { "id": 9, "nome": "Comino", "imagemURL": "/imagens/ingredientes/comino.jpeg", "path": "/ingrediente/comino195860" }, "quantidade": 1, "medicao": "cucharadita" }
       ],
       "imagensURL": ["/imagens/receitas/empanadas.png"],
       "tempoDePreparacao": "01:00:00",
@@ -159,10 +159,10 @@ export const data = {
       },
       "descricao": "Una selección de cortes de carne asados a la perfección en la parrilla.",
       "ingredientes": [
-        { "ingrediente": { "id": 10, "nome": "Costilla de res", "imagemURL": "/imagens/ingredientes/costilla_de_res.jpeg" }, "quantidade": 1, "medicao": "kg" },
-        { "ingrediente": { "id": 4, "nome": "Chorizo", "imagemURL": "/imagens/ingredientes/chorizo.jpg" }, "quantidade": 4, "medicao": "unidad" },
-        { "ingrediente": { "id": 11, "nome": "Morcilla", "imagemURL": "/imagens/ingredientes/morcilla.jpg" }, "quantidade": 2, "medicao": "unidad" },
-        { "ingrediente": { "id": 12, "nome": "Sal gruesa", "imagemURL": "/imagens/ingredientes/sal_gruesa.jpeg" }, "quantidade": 2, "medicao": "cucharada" }
+        { "ingrediente": { "id": 10, "nome": "Costilla de res", "imagemURL": "/imagens/ingredientes/costilla_de_res.jpeg", "path": "/ingrediente/costilla_de_res810825" }, "quantidade": 1, "medicao": "kg" },
+        { "ingrediente": { "id": 4, "nome": "Chorizo", "imagemURL": "/imagens/ingredientes/chorizo.jpg", "path": "/ingrediente/chorizo560526" }, "quantidade": 4, "medicao": "unidad" },
+        { "ingrediente": { "id": 11, "nome": "Morcilla", "imagemURL": "/imagens/ingredientes/morcilla.jpg", "path": "/ingrediente/morcilla968482" }, "quantidade": 2, "medicao": "unidad" },
+        { "ingrediente": { "id": 12, "nome": "Sal gruesa", "imagemURL": "/imagens/ingredientes/sal_gruesa.jpeg", "path": "/ingrediente/sal_gruesa776192" }, "quantidade": 2, "medicao": "cucharada" }
       ],
       "imagensURL": ["/imagens/receitas/parrila.png"],
       "tempoDePreparacao": "01:30:00",
@@ -185,7 +185,7 @@ export const data = {
       ],
       "visaoGeral": "La parrilla argentina es una tradición culinaria que se remonta a los primeros pobladores del país. El asado, como es conocido, tiene sus raíces en la cultura gaucha, los trabajadores rurales que comenzaron a cocinar carne en grandes fogatas durante las jornadas de trabajo. A lo largo del tiempo, la parrilla se ha convertido en una de las formas más representativas de la cocina argentina, conocida por sus cortes de carne de alta calidad, cocidos a la perfección sobre brasas. Es una verdadera celebración de la carne, que no solo se disfruta en reuniones familiares, sino también en encuentros sociales.",
       "porcoes": 8,
-      "videoId": '0slJ0JckFTg',
+      "videoId": '',
     },
     {
       "id": 4,
@@ -238,6 +238,138 @@ export const data = {
       ],
       "visaoGeral": "El alfajor argentino tiene una historia que se remonta a siglos atrás, con raíces probablemente en la tradición musulmana que llevó dulces similares a la Península Ibérica. Durante la colonización de América Latina, los españoles introdujeron el alfajor en la región, donde se popularizó y adaptó a los ingredientes locales. En el caso de Argentina, el alfajor fue perfeccionado con sabores y técnicas únicas, especialmente en la región de Córdoba, donde se convirtió en un símbolo de la cultura culinaria del país. Hoy en día, es un dulce icónico de Argentina, tradicionalmente hecho con dos galletas suaves rellenas de dulce de leche y cubiertas con chocolate o azúcar glas. Es un verdadero tesoro de la gastronomía argentina, consumido en diversas ocasiones, desde festividades tradicionales hasta como un sabroso tentempié.",
       "porcoes": 12,
+      "videoId": 'ldw_YCjtMfo',
+    },
+    {
+      "id": 5,
+      "nome": "Milanesa a la Napolitana",
+      "categoria": {
+        "titulo": "Platos Principales",
+        "imagemURL": "/imagens/categorias/pratos_principais.png",
+        "descricao": "Favoritos como milanesa, locro, guiso de lentejas, carbonada y cazuela de mariscos.",
+        "path": "/receitas/pratosprincipais",
+        "fullImagemURL": "/imagens/receitas/pratos_principais.jpg",
+      },
+      "descricao": "Un clásico porteño irresistible: tierna milanesa de ternera cubierta con salsa de tomate casera, jamón cocido y queso derretido gratinado.",
+      "ingredientes": [
+        { "ingrediente": { "id": 10, "nome": "Costilla de res", "imagemURL": "/imagens/ingredientes/costilla_de_res.jpeg", "path": "/ingrediente/costilla_de_res810825" }, "quantidade": 800, "medicao": "gramo" },
+        { "ingrediente": { "id": 14, "nome": "Huevo", "imagemURL": "/imagens/ingredientes/huevos.jpeg", "path": "/ingrediente/huevo19201" }, "quantidade": 3, "medicao": "unidad" },
+        { "ingrediente": { "id": 22, "nome": "Pan rallado", "imagemURL": "/imagens/ingredientes/farinha-aveia.png", "path": "/ingrediente/pan_rallado" }, "quantidade": 300, "medicao": "gramo" },
+        { "ingrediente": { "id": 23, "nome": "Queso mozzarella", "imagemURL": "https://images.unsplash.com/photo-1589881133595-a3c085cb731d?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/queso_mozzarella" }, "quantidade": 250, "medicao": "gramo" },
+        { "ingrediente": { "id": 24, "nome": "Salsa de tomate", "imagemURL": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/salsa_tomate" }, "quantidade": 200, "medicao": "gramo" },
+        { "ingrediente": { "id": 25, "nome": "Jamón cocido", "imagemURL": "https://images.unsplash.com/photo-1524438418049-ab2acb7aa48f?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/jamon_cocido" }, "quantidade": 150, "medicao": "gramo" }
+      ],
+      "imagensURL": [
+        "https://images.unsplash.com/photo-1599921841143-819065a55cc6?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "tempoDePreparacao": "00:45:00",
+      "passos": [
+        "Limpiar los bifes de carne vacuna (nalga, bola de lomo o peceto) retirando grasas visibles.",
+        "Batir los huevos con ajo picado, perejil fresco, sal y pimienta.",
+        "Pasar cada bife por la mezcla de huevo y luego rebozar con pan rallado presionando firmemente.",
+        "Freír en aceite caliente o dorar al horno hasta obtener un rebozado crocante y dorado.",
+        "Disponer las milanesas en una asadera, cubrir con una capa de salsa de tomate espesa, fetas de jamón cocido y abundante queso mozzarella.",
+        "Llevar a horno fuerte para gratinar hasta que el queso burbujee con un toque de orégano."
+      ],
+      "path": "/receita/milanesa_napolitana",
+      "substituicoes": [
+        "Puedes prepararla con pechuga de pollo (suprema napolitana) o con rodajas gruesas de berenjena para una alternativa vegetariana.",
+        "Sustituye la mozzarella por queso provolone o cuartirolo cremoso."
+      ],
+      "conselhos": [
+        "Para lograr un crocante superior, realiza un doble rebozado pasando la carne por huevo y pan rallado dos veces.",
+        "Acompaña siempre con una clásica porción de papas fritas a caballo o puré mixto."
+      ],
+      "visaoGeral": "A pesar de su nombre que evoca a Italia, la milanesa a la napolitana es 100% una creación argentina. Nació en la década de 1940 en el restaurante 'Nápoli' de Buenos Aires, frente al Luna Park, cuando el chef cubrió una milanesa tostada de más con tomate, jamón y queso para salvarla, creando uno de los platos más queridos de la identidad nacional.",
+      "porcoes": 4,
+      "videoId": '',
+    },
+    {
+      "id": 6,
+      "nome": "Chimichurri Tradicional",
+      "categoria": {
+        "titulo": "Salsas y Aderezos",
+        "imagemURL": "/imagens/categorias/molhos.png",
+        "descricao": "Chimichurri, salsa criolla, alioli, mayonesa casera y vinagretas aromáticas.",
+        "path": "/receitas/molhos",
+        "fullImagemURL": "/imagens/receitas/molhos.jpg",
+      },
+      "descricao": "La salsa madre del asado argentino: perejil, ajo, ají molido, orégano y el balance perfecto entre vinagre y aceite de oliva.",
+      "ingredientes": [
+        { "ingrediente": { "id": 26, "nome": "Perejil fresco", "imagemURL": "https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/perejil" }, "quantidade": 1, "medicao": "taza" },
+        { "ingrediente": { "id": 27, "nome": "Ajo fresco", "imagemURL": "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/ajo" }, "quantidade": 4, "medicao": "unidad" },
+        { "ingrediente": { "id": 28, "nome": "Orégano seco", "imagemURL": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/oregano" }, "quantidade": 2, "medicao": "cucharada" },
+        { "ingrediente": { "id": 29, "nome": "Ají molido", "imagemURL": "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/aji_molido" }, "quantidade": 1, "medicao": "cucharada" },
+        { "ingrediente": { "id": 30, "nome": "Aceite de oliva", "imagemURL": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/aceite_oliva" }, "quantidade": 0.5, "medicao": "taza" },
+        { "ingrediente": { "id": 31, "nome": "Vinagre de vino", "imagemURL": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/vinagre" }, "quantidade": 0.25, "medicao": "taza" }
+      ],
+      "imagensURL": [
+        "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "tempoDePreparacao": "00:15:00",
+      "passos": [
+        "Picar muy finamente el perejil fresco y los dientes de ajo pelados.",
+        "En un frasco de vidrio limpio, hidratar el orégano seco y el ají molido con dos cucharadas de agua tibia durante 5 minutos.",
+        "Agregar el perejil y el ajo picados al frasco con las especias hidratadas.",
+        "Incorporar el vinagre de vino tinto o blanco y una cucharadita de sal gruesa.",
+        "Completar con el aceite de oliva, cerrar bien el frasco y agitar vigorosamente.",
+        "Dejar reposar en heladera mínimo 24 horas antes de degustar con carnes o empanadas."
+      ],
+      "path": "/receita/chimichurri_tradicional",
+      "substituicoes": [
+        "Puedes usar aceite de girasol para un sabor más neutro que no opaque las hierbas.",
+        "Agrega un toque de pimentón ahumado para notas más cálidas."
+      ],
+      "conselhos": [
+        "Hidratar previamente las hierbas secas en un chorrito de agua tibia despierta todos sus aceites esenciales.",
+        "Se conserva durante semanas en un frasco esterilizado refrigerado."
+      ],
+      "visaoGeral": "El chimichurri es el aderezo por excelencia de las mesas argentinas. Aunque existen tantas recetas como asadores en el país, el respeto por las proporciones entre acidez, hierbas aromáticas y picor del ají molido pampeano es lo que lo convierte en un acompañamiento legendario.",
+      "porcoes": 10,
+      "videoId": '',
+    },
+    {
+      "id": 7,
+      "nome": "Dulce de Leche Artesanal",
+      "categoria": {
+        "titulo": "Galletas y Dulces",
+        "imagemURL": "/imagens/categorias/doces.png",
+        "descricao": "Postres típicos como alfajores, facturas, churros, pasta frolla y tortas.",
+        "path": "/receitas/doces",
+        "fullImagemURL": "/imagens/receitas/doces.jpg",
+      },
+      "descricao": "El tesoro dulce de Argentina: leche entera cocinada pacientemente con azúcar y vainilla hasta lograr ese color caramelo brillante.",
+      "ingredientes": [
+        { "ingrediente": { "id": 32, "nome": "Leche entera", "imagemURL": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/leche_entera" }, "quantidade": 1, "medicao": "litro" },
+        { "ingrediente": { "id": 33, "nome": "Azúcar", "imagemURL": "https://images.unsplash.com/photo-1587735243615-c03f25aaff15?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/azucar" }, "quantidade": 250, "medicao": "gramo" },
+        { "ingrediente": { "id": 16, "nome": "Esencia de vainilla", "imagemURL": "/imagens/ingredientes/esencia-vainilla.png", "path": "/ingrediente/esencia_vainilla91029" }, "quantidade": 1, "medicao": "cucharadita" },
+        { "ingrediente": { "id": 34, "nome": "Bicarbonato de sodio", "imagemURL": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80", "path": "/ingrediente/bicarbonato" }, "quantidade": 0.5, "medicao": "cucharadita" }
+      ],
+      "imagensURL": [
+        "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "tempoDePreparacao": "01:45:00",
+      "passos": [
+        "En una cacerola de fondo grueso, colocar la leche con el azúcar a fuego medio hasta disolver.",
+        "Agregar el bicarbonato de sodio (que aportará el color caramelo característico y evitará que la leche se corte).",
+        "Bajar el fuego a mínimo y cocinar revolviendo con cuchara de madera continuamente para evitar que se pegue en la base.",
+        "Colocar unas bolitas de vidrio o canicas limpias en el fondo para ayudar al movimiento continuo de la leche.",
+        "Cuando tome consistencia cremosa y color tostado intenso (unos 60-90 minutos), retirar del fuego y agregar la vainilla.",
+        "Enfriar en un baño maría inverso con agua helada batiendo durante 10 minutos para lograr brillo sedoso."
+      ],
+      "path": "/receita/dulce_de_leche_artesanal",
+      "substituicoes": [
+        "Puedes usar leche vegetal de coco o almendras combinada con azúcar de mascabo.",
+        "Para lograr punto repostero consistente, extender la cocción 15 minutos adicionales."
+      ],
+      "conselhos": [
+        "Para saber si está en su punto justo, coloca una gota en un plato frío: si no se desparrama, ¡está listo!",
+        "Rellena tus alfajores o unta en tostadas con queso crema para una merienda perfecta."
+      ],
+      "visaoGeral": "Declarado Patrimonio Cultural Alimentario y Gastronómico de Argentina, el dulce de leche cuenta con leyendas que sitúan su creación accidental en 1829 en Cañuelas. Es el corazón de las facturas, los alfajores, los helados y el postre Balcarce en todo el territorio argentino.",
+      "porcoes": 8,
       "videoId": 'ldw_YCjtMfo',
     }
   ],
@@ -368,5 +500,83 @@ export const data = {
       "imagemURL": "/imagens/ingredientes/dulce-de-leche-fit.jpeg",
       "path": "/ingrediente/dulce_de_leche_fit",
     },
+    {
+      "id": 22,
+      "nome": "Pan rallado",
+      "imagemURL": "/imagens/ingredientes/farinha-aveia.png",
+      "path": "/ingrediente/pan_rallado",
+    },
+    {
+      "id": 23,
+      "nome": "Queso mozzarella",
+      "imagemURL": "https://images.unsplash.com/photo-1589881133595-a3c085cb731d?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/queso_mozzarella",
+    },
+    {
+      "id": 24,
+      "nome": "Salsa de tomate",
+      "imagemURL": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/salsa_tomate",
+    },
+    {
+      "id": 25,
+      "nome": "Jamón cocido",
+      "imagemURL": "https://images.unsplash.com/photo-1524438418049-ab2acb7aa48f?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/jamon_cocido",
+    },
+    {
+      "id": 26,
+      "nome": "Perejil fresco",
+      "imagemURL": "https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/perejil",
+    },
+    {
+      "id": 27,
+      "nome": "Ajo fresco",
+      "imagemURL": "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/ajo",
+    },
+    {
+      "id": 28,
+      "nome": "Orégano seco",
+      "imagemURL": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/oregano",
+    },
+    {
+      "id": 29,
+      "nome": "Ají molido",
+      "imagemURL": "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/aji_molido",
+    },
+    {
+      "id": 30,
+      "nome": "Aceite de oliva",
+      "imagemURL": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/aceite_oliva",
+    },
+    {
+      "id": 31,
+      "nome": "Vinagre de vino",
+      "imagemURL": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/vinagre",
+    },
+    {
+      "id": 32,
+      "nome": "Leche entera",
+      "imagemURL": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/leche_entera",
+    },
+    {
+      "id": 33,
+      "nome": "Azúcar",
+      "imagemURL": "https://images.unsplash.com/photo-1587735243615-c03f25aaff15?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/azucar",
+    },
+    {
+      "id": 34,
+      "nome": "Bicarbonato de sodio",
+      "imagemURL": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80",
+      "path": "/ingrediente/bicarbonato",
+    }
   ]
 }

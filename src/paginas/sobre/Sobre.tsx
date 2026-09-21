@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import imagem from "../../assets/notebook.jpg";
 import styles from "./sobre.module.css";
+import { ChefHat, Send, Sparkles, CheckCircle2 } from "lucide-react";
 
 export default function Sobre() {
   const [enviado, setEnviado] = useState(false);
@@ -28,7 +29,10 @@ export default function Sobre() {
     <div className={styles.pagina}>
       <div className={styles.secaoUm}>
         <div className={styles.textoSecaoUm}>
-          <span className={styles.badge_sobre}>PROYECTO CULINARIO & ACADÉMICO</span>
+          <span className={styles.badge_sobre}>
+            <ChefHat size={14} />
+            PROYECTO CULINARIO & ACADÉMICO
+          </span>
           <h1 className={styles.titulo_sobre}>Sobre nosotros</h1>
           <p>
             Bienvenido a nuestro rincón culinario, donde la pasión por la cocina se encuentra con recetas fáciles, deliciosas y para todos los gustos.
@@ -46,6 +50,7 @@ export default function Sobre() {
 
           {enviado ? (
             <div className={styles.mensagem_sucesso}>
+              <CheckCircle2 size={32} style={{ margin: "0 auto 8px auto", display: "block" }} />
               <strong>¡Mensaje enviado con éxito!</strong>
               <p>Gracias por contactarnos. Te responderemos a la brevedad.</p>
             </div>
@@ -100,8 +105,9 @@ export default function Sobre() {
                 />
               </div>
 
-              <button type="submit" id={styles.botao}>
-                Enviar mensaje
+              <button type="submit" id={styles.botao} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+                <Send size={18} />
+                <span>Enviar mensaje</span>
               </button>
             </>
           )}

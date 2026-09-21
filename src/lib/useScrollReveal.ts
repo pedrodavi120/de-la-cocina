@@ -5,16 +5,25 @@ import { useEffect, useRef, useState } from "react";
  */
 export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(options?: IntersectionObserverInit) {
   const elementRef = useRef<T | null>(null);
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(true);
 
   useEffect(() => {
     const node = elementRef.current;
     if (!node) return;
 
-    // Se já estiver visível ou IntersectionObserver não for suportado
     if (!("IntersectionObserver" in window)) {
       setIsRevealed(true);
       return;
+    }
+
+    // Verifica a posição do elemento
+    const rect = node.getBoundingClientRect();
+    const isAboveFold = rect.top < (window.innerHeight || document.documentElement.clientHeight);
+    if (isAboveFold) {
+      setIsRevealed(true);
+      return;
+    } else {
+      setIsRevealed(false);
     }
 
     const observer = new IntersectionObserver(
@@ -25,15 +34,21 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(options?
         }
       },
       {
-        threshold: options?.threshold ?? 0.12,
-        rootMargin: options?.rootMargin ?? "0px 0px -40px 0px",
+        threshold: options?.threshold ?? 0.05,
+        rootMargin: options?.rootMargin ?? "50px 0px 0px 0px",
         ...options,
       }
     );
 
     observer.observe(node);
 
+    // Fallback de segurança: revela após 400ms para nunca ficar em branco
+    const safetyTimeout = setTimeout(() => {
+      setIsRevealed(true);
+    }, 400);
+
     return () => {
+      clearTimeout(safetyTimeout);
       observer.disconnect();
     };
   }, [options]);

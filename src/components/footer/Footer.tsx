@@ -2,8 +2,11 @@ import styles from "./footer.module.css";
 import logo from "../../assets/logo.png";
 import { Link } from "react-router-dom";
 import { FaYoutube, FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className={styles.footer}>
       <div className={styles.outer_container}>
@@ -28,19 +31,19 @@ export default function Footer() {
             </div>
           </div>
           <p className={styles.footer_text}>
-            De La Cocina es el sitio donde la pasión por la gastronomía argentina cobra vida. Descubre recetas auténticas, consejos prácticos y sabores que llevan la esencia de Argentina a tu mesa.
+            {t('footer.desc')}
           </p>
         </div>
 
         <div className={styles.topics_container}>
-          <Link to="/">Página de inicio</Link>
-          <Link to="/categorias">Categorias</Link>
-          <Link to="/ingredientes">Ingredientes</Link>
-          <Link to="/sobre">Contacto</Link>
+          <Link to="/">{t('nav.home')}</Link>
+          <Link to="/categorias">{t('nav.categories')}</Link>
+          <Link to="/ingredientes">{t('nav.ingredients')}</Link>
+          <Link to="/sobre">{t('nav.contact')}</Link>
         </div>
       </div>
       <div className={styles.copyright_container}>
-        <p>© 2024 De La Cocina - Proyecto Académico IFRN</p>
+        <p>{t('footer.copyright')}</p>
       </div>
     </footer>
   );

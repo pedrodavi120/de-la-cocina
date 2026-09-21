@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import styles from './searchBar.module.css';
 import { Search } from "lucide-react";
 import { Receitas } from "../../lib/types";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function SearchBar() {
   const [busca, setBusca] = useState("");
@@ -80,12 +81,14 @@ export default function SearchBar() {
     }
   };
 
+  const { t } = useLanguage();
+
   return (
     <div className={styles.search_wrapper} ref={containerRef}>
       <div className={styles.search_container}>
         <input
           type="text"
-          placeholder="Buscar recetas, ingredientes..."
+          placeholder={t('nav.searchPlaceholder')}
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           ref={inputRef}

@@ -1,16 +1,15 @@
 :root {
-  --color-primary: #1D1D1D;
-  --color-primary-light: #2D2D2D;
+  --color-primary: #111111;
+  --color-primary-light: #222222;
   --color-accent: #2E5834;
-  --color-accent-soft: rgba(46, 88, 52, 0.1);
-  --color-accent-gold: #D4A373;
-  --color-text-main: #1D1D1D;
-  --color-text-muted: #666666;
-  --color-text-light: #888888;
-  --color-bg-light: #F9F9F9;
+  --color-accent-soft: rgba(46, 88, 52, 0.08);
+  --color-text-main: #111111;
+  --color-text-muted: #555555;
+  --color-text-light: #777777;
+  --color-bg-light: #F7F7F7;
   --color-card-bg: #FFFFFF;
-  --color-border: rgba(0, 0, 0, 0.08);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --color-border: rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.12);
   --radius-sm: 8px;

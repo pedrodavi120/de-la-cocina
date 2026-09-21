@@ -1,0 +1,306 @@
+.intro_container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+  max-width: 860px;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro_container.hidden,
+.image_container.hidden,
+.receitas_container.hidden,
+.descricao_container.hidden,
+.feedbacks_container.hidden {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.intro_container.revealed,
+.image_container.revealed,
+.receitas_container.revealed,
+.descricao_container.revealed,
+.feedbacks_container.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro_tag {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 4px 12px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.intro_container h1 {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--color-primary);
+}
+
+.intro_container p {
+  font-size: 20px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.intro_actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.primary_button {
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: #ffffff !important;
+  font-weight: 500;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.primary_button:hover {
+  background-color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.secondary_button {
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: var(--color-text-main);
+  font-weight: 500;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.25s ease;
+}
+
+.secondary_button:hover {
+  border-color: var(--color-primary);
+  background-color: rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.image_container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 48px;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero_image_wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero_image_wrapper img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero_image_wrapper:hover img {
+  transform: scale(1.02);
+}
+
+.receitas_container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+  margin-bottom: 48px;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.receitas_container_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.receitas_container_header h2 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.section_sub {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  display: block;
+  margin-top: 4px;
+}
+
+#botao_ver_mais {
+  text-align: center;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-primary);
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+#botao_ver_mais:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.categorias_container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.categoria_card_link {
+  display: flex;
+}
+
+.descricao_container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 56px 0;
+  padding: 40px;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.texts_container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex: 1;
+}
+
+.description_text_container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  padding-left: 48px;
+}
+
+.badge_num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.description_text_container h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.description_text_container p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.descricao_imagem_container {
+  flex: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.descricao_imagem_container img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.descricao_imagem_container:hover img {
+  transform: scale(1.03);
+}
+
+.feedbacks_container {
+  margin: 48px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feedbacks_header h2 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.feedbacks_listing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 992px) {
+  .categorias_container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feedbacks_listing {
+    grid-template-columns: 1fr;
+  }
+
+  .descricao_container {
+    flex-direction: column;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .intro_container h1 {
+    font-size: 38px;
+  }
+
+  .categorias_container {
+    grid-template-columns: 1fr;
+  }
+
+  .intro_actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

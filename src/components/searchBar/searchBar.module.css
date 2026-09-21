@@ -1,0 +1,138 @@
+.search_wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search_container {
+  background-color: #F3F4F6;
+  padding: 8px 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.search_container:focus-within {
+  background-color: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.input {
+  width: 100%;
+  height: 22px;
+  font-size: 13.5px;
+  font-family: inherit;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-main, #1A1A1A);
+  line-height: normal;
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::placeholder {
+  color: #8E8E93;
+  font-size: 13.5px;
+}
+
+.search_icon {
+  width: 17px;
+  height: 17px;
+  opacity: 0.5;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+}
+
+.search_container:focus-within .search_icon {
+  opacity: 0.9;
+}
+
+.ul_encontrado,
+.ul_nao_encontrado {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  padding: 8px;
+  list-style-type: none;
+  background-color: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  z-index: 1050;
+  max-height: 340px;
+  overflow-y: auto;
+  animation: dropdownIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.li_encontrado {
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.li_encontrado:hover,
+.li_encontrado.selected {
+  background-color: #F4F4F6;
+}
+
+.description_container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.recipe_name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #1A1A1A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.recipe_category {
+  font-size: 11.5px;
+  color: #71717A;
+  margin-top: 2px;
+}
+
+.imagem_receita {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.li_nao_encontrado {
+  padding: 14px 16px;
+  color: #71717A;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,116 @@
+#conteudoReceitas {
+  width: 100%;
+  margin: 0 auto;
+}
+
+#conteudoHeader {
+  width: 100%;
+  height: 380px;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header_animated.hidden,
+.list_animated.hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.header_animated.revealed,
+.list_animated.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#imagemDoHeader {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#overlayHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+#textoHeader {
+  position: absolute;
+  text-align: center;
+  padding: 0 24px;
+  z-index: 2;
+}
+
+#tituloIngredientes {
+  font-size: 54px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+#descricaoHeader {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  font-weight: 400;
+  max-width: 600px;
+  display: block;
+}
+
+.actionBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 36px 0 24px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section_count {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+#inserirIngrediente {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+#inserirIngrediente:hover {
+  background-color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+  #conteudoHeader {
+    height: 260px;
+  }
+
+  #tituloIngredientes {
+    font-size: 36px;
+  }
+
+  #descricaoHeader {
+    font-size: 16px;
+  }
+}

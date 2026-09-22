@@ -10,6 +10,17 @@
   width: 100%;
   align-items: center;
   gap: 12px;
+  background: #ffffff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.passo_input_container:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
 }
 
 .reorder_btn,
@@ -18,7 +29,7 @@
   align-items: center;
   justify-content: center;
   padding: 8px;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -26,43 +37,54 @@
   flex-shrink: 0;
 }
 
-.reorder_btn img,
-.botao_remover img {
-  width: 18px;
-  height: 18px;
-  display: block;
+.reorder_btn {
+  background: #f1f5f9;
+  cursor: grab;
+  color: #64748b;
+  padding: 6px;
+}
+
+.reorder_btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.reorder_btn:active {
+  cursor: grabbing;
 }
 
 .botao_remover:hover {
-  background-color: #FEE2E2;
+  background-color: #fee2e2;
+  transform: scale(1.05);
 }
 
 .input_passo {
   flex: 1;
   width: 100%;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #CBD5E1;
-  background: #F8FAFC;
-  color: var(--color-primary);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   transition: all 0.2s ease;
 }
 
 .input_passo:focus {
   outline: none;
-  border-color: var(--color-primary);
-  background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  border-color: #dc2626;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
 .input_passo::placeholder {
-  color: #94A3B8;
+  color: #94a3b8;
 }
 
 @media (max-width: 650px) {
   .passo_input_container {
     gap: 8px;
+    padding: 10px;
   }
 }

@@ -37,6 +37,14 @@ export const pluralizeMedicao = (medicao: string, quantidade: number): string =>
       return quantidade > 1 ? 'gramos' : 'gramo';
     case 'taza':
       return quantidade > 1 ? 'tazas' : 'taza';
+    case 'litro':
+      return quantidade > 1 ? 'litros' : 'litro';
+    case 'mililitro':
+      return quantidade > 1 ? 'mililitros' : 'ml';
+    case 'pizca':
+      return quantidade > 1 ? 'pizcas' : 'pizca';
+    case 'diente':
+      return quantidade > 1 ? 'dientes' : 'diente';
     default:
       return medicao;
   }
@@ -63,13 +71,23 @@ export const decimalParaFracao = (decimal: number): string => {
 
 export const formatarIngrediente = (ingrediente: IngredienteReceita): string => {
   if (!ingrediente) return '';
-  const nome = ingrediente.ingrediente?.nome || 'Ingrediente';
+  const rawNome = ingrediente.ingrediente?.nome || 'Ingrediente';
+  const nome = rawNome.charAt(0).toUpperCase() + rawNome.slice(1);
   const quantidade = Number(ingrediente.quantidade) || 1;
   const medicao = ingrediente.medicao || 'unidad';
   const medicaoPlural = pluralizeMedicao(medicao, quantidade);
   const quantidadeFormatada = (Number.isInteger(quantidade) || quantidade % 1 === 0)
     ? quantidade.toString()
     : decimalParaFracao(quantidade);
+
+  // Se a medição for unidade, omite a palavra "unidad de" quando quantidade for especificada diretamente, ou padroniza
+  if (medicao === 'unidad') {
+    return `${quantidadeFormatada} ${quantidade > 1 ? 'unidades de' : 'unidad de'} ${nome}`;
+  }
+
+  if (medicao === 'pizca') {
+    return `${quantidadeFormatada} ${medicaoPlural} de ${nome}`;
+  }
 
   return `${quantidadeFormatada} ${medicaoPlural} de ${nome}`;
 };
@@ -88,7 +106,7 @@ export const generatePath = (section: string, name: string): string  => {
   return `/${section}/${slug}${uniqueId}`;
 }
 
-export const formatarHorario = (hora, minuto) => {
+export const formatarHorario = (hora: number, minuto: number): string => {
   // Adiciona zero à esquerda se a hora ou minuto forem menores que 10
   const horaFormatada = hora < 10 ? `0${hora}` : hora;
   const minutoFormatado = minuto < 10 ? `0${minuto}` : minuto;
@@ -97,7 +115,7 @@ export const formatarHorario = (hora, minuto) => {
   return `${horaFormatada}:${minutoFormatado}:00`;
 }
 
-export const extrairHorasMinutos = (horaString) => {
+export const extrairHorasMinutos = (horaString: string): { horas: number; minutos: number } => {
   // Verifica se a string está no formato esperado
   const regex = /^(\d{2}):(\d{2}):00$/;
   const resultado = horaString.match(regex);
@@ -111,7 +129,7 @@ export const extrairHorasMinutos = (horaString) => {
   }
 }
 
-export const gerarIdNumerico = (tamanho = 6) => {
+export const gerarIdNumerico = (tamanho: number = 6): number => {
   let id = '';
   for (let i = 0; i < tamanho; i++) {
       id += Math.floor(Math.random() * 10); // Gera um número aleatório de 0 a 9

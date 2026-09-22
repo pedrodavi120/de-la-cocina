@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import styles from './ingredientes.module.css';
-import imagemDoHeader from '../../assets/imagemDoHeader.jpg';
+import imagemDoHeader from '../../assets/imagemDoHeader.webp';
 import ListagemDeIngredientes from '../../components/listagemDeIngredientes/ListagemDeIngredientes';
 import { useScrollReveal } from '../../lib/useScrollReveal';
 import { Plus } from 'lucide-react';

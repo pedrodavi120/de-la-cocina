@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import imagem from "../../assets/notebook.jpg";
+import imagem from "../../assets/notebook.webp";
 import styles from "./sobre.module.css";
-import { ChefHat, Send, Sparkles, CheckCircle2 } from "lucide-react";
+import { ChefHat, Send, Sparkles, CheckCircle2, GraduationCap, Code2 } from "lucide-react";
 
 export default function Sobre() {
   const [enviado, setEnviado] = useState(false);
@@ -42,6 +42,31 @@ export default function Sobre() {
             Nuestro objetivo es inspirarte a explorar nuevos sabores, valorar las raíces históricas de cada ingrediente y disfrutar del arte de cocinar en comunidad.
           </p>
           <p className={styles.destaque_p}>¡Descubre, cocina y comparte con nosotros!</p>
+
+          {/* Destaque Acadêmico IFRN */}
+          <div className={styles.card_academico}>
+            <div className={styles.academico_header}>
+              <div className={styles.academico_icone}>
+                <GraduationCap size={24} />
+              </div>
+              <div>
+                <h3 className={styles.academico_titulo}>Instituto Federal do Rio Grande do Norte (IFRN)</h3>
+                <p className={styles.academico_sub}>Projeto Acadêmico de Conclusão & Ensino Técnico / Tecnológico</p>
+              </div>
+            </div>
+            <p className={styles.academico_desc}>
+              Desenvolvido com foco na disseminação da cultura gastronômica argentina combinada com as melhores práticas de <strong>Engenharia de Software</strong>: arquitetura orientada a componentes, tipagem estrita, persistência com resiliência offline e princípios ergonômicos de Interação Humano-Computador (IHC).
+            </p>
+            <div className={styles.tags_tecnicas}>
+              <span className={styles.tag_badge}>React 18</span>
+              <span className={styles.tag_badge}>TypeScript</span>
+              <span className={styles.tag_badge}>Vite</span>
+              <span className={styles.tag_badge}>CSS Modules</span>
+              <span className={styles.tag_badge}>React Router v7</span>
+              <span className={styles.tag_badge}>Drag & Drop</span>
+              <span className={styles.tag_badge}>i18n</span>
+            </div>
+          </div>
         </div>
 
         <form className={styles.form} onSubmit={handleSubmit}>

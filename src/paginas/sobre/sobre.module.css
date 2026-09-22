@@ -186,3 +186,70 @@
     flex-direction: column;
   }
 }
+
+/* Card Acadêmico de Destaque - IFRN */
+.card_academico {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #059669; /* Verde representativo dos Institutos Federais */
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.academico_header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.academico_icone {
+  background-color: #ecfdf5;
+  color: #059669;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.academico_titulo {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.academico_sub {
+  font-size: 13px;
+  color: #64748b;
+  margin: 2px 0 0 0;
+}
+
+.academico_desc {
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+  color: #334155 !important;
+  margin: 0 !important;
+}
+
+.tags_tecnicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tag_badge {
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 6px;
+}

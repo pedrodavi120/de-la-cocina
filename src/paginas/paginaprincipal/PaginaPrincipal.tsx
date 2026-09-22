@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import imagem2 from "../../assets/comidasdaPI.png";
+import imagem2 from "../../assets/comidasdaPI.webp";
 import styles from "./paginaPrincipal.module.css";
 import { Link } from "react-router-dom";
 import Categoria from "../../components/categoria/Categoria";

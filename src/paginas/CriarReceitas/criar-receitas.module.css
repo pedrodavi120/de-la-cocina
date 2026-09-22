@@ -94,19 +94,23 @@
 }
 
 .label_input {
-  color: var(--color-primary);
-  font-size: 16px;
+  color: #0f172a;
+  font-size: 15px;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .input_titulo,
-.categoria_select {
+.categoria_select,
+.input_descricao {
   width: 100%;
   padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #CBD5E1;
-  background: #F8FAFC;
-  color: var(--color-primary);
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
   font-size: 15px;
   font-family: inherit;
   transition: all 0.2s ease;
@@ -148,14 +152,17 @@
   gap: 8px;
 }
 
-.input_porcoes {
+.input_porcoes,
+.input_tempo {
   width: 100%;
   padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #CBD5E1;
-  background: #F8FAFC;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
   font-size: 15px;
   font-family: inherit;
+  color: #0f172a;
+  transition: all 0.2s ease;
 }
 
 .tempo_inputs {
@@ -170,20 +177,10 @@
   flex: 1;
 }
 
-.input_tempo {
-  width: 100%;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #CBD5E1;
-  background: #F8FAFC;
-  font-size: 15px;
-  font-family: inherit;
-}
-
 .tempo_field span {
   font-size: 14px;
-  color: var(--color-text-muted);
-  font-weight: 500;
+  color: #64748b;
+  font-weight: 600;
 }
 
 .ingredientes_main_container {
@@ -193,25 +190,29 @@
 }
 
 .ingredientes_header_container p {
-  color: var(--color-text-muted);
+  color: #64748b;
   font-size: 14px;
+  margin: 2px 0 0 0;
 }
 
 .botao_add_ingrediente {
   align-self: flex-start;
-  padding: 8px 16px;
-  background-color: #F1F5F9;
-  border: 1px solid #CBD5E1;
-  color: var(--color-primary);
-  border-radius: var(--radius-sm);
+  padding: 9px 18px;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
   transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .botao_add_ingrediente:hover {
-  background-color: var(--color-primary);
-  color: #FFFFFF;
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .ingredientes_container,

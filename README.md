@@ -9,7 +9,9 @@ Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastro
 > **Origem Acadêmica e Evolução para Portfólio**
 > Este projeto nasceu originalmente como um **projeto acadêmico no Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN)** e foi posteriormente **rearquitetado e evoluído para um desenvolvimento Full Stack de portfólio** — substituindo o antigo servidor de upload em Node.js/Express por uma **API REST robusta em Java 17 + Spring Boot 3.4**, persistência relacional (JPA / H2 / PostgreSQL), validação e hardening de segurança, testes automatizados e Docker.
 >
-> **Contribuidores Originais (IFRN):** **Jose Vine** e **João Victor**.
+> **Contribuidores Originais (IFRN):** [@ze-vine](https://github.com/ze-vine) (**José Vine**) e [@joao-victor-f](https://github.com/joao-victor-f) (**João Víctor**).
+>
+> **Repositório Base Original (2024):** [`marmundo/projeto-ensino-2024`](https://github.com/marmundo/projeto-ensino-2024) (fork histórico: [`pedrodavi120/projeto-ensino-2024`](https://github.com/pedrodavi120/projeto-ensino-2024)).
 
 ![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot 3.4](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)
@@ -296,9 +298,9 @@ Consulte [SECURITY.md](SECURITY.md) para a política de reporte de vulnerabilida
 
 ## Contribuidores
 
-- **Jose Vine** — *Contribuidor original (Projeto Acadêmico IFRN)*
-- **João Victor** — *Contribuidor original (Projeto Acadêmico IFRN)*
-- **Pedro Davi** — *Evolução Full Stack para portfólio (Java 17 / Spring Boot, segurança, testes e Docker)*
+- **[@ze-vine](https://github.com/ze-vine) (José Vine)** — *Contribuidor original (Projeto Acadêmico IFRN, 2024)*
+- **[@joao-victor-f](https://github.com/joao-victor-f) (João Víctor)** — *Contribuidor original (Projeto Acadêmico IFRN, 2024)*
+- **[@pedrodavi120](https://github.com/pedrodavi120) (Pedro Davi)** — *Evolução Full Stack para portfólio (Java 17 / Spring Boot, segurança, testes e Docker)*
 
 ---
 

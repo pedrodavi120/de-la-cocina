@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import imagem from "../../assets/notebook.webp";
 import styles from "./sobre.module.css";
-import { ChefHat, Send, CheckCircle2, GraduationCap } from "lucide-react";
+import { ChefHat, Send, CheckCircle2 } from "lucide-react";
 import { sendContactMessage } from "../../lib/api";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Sobre() {
+  const { t } = useLanguage();
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erroEnvio, setErroEnvio] = useState("");
@@ -53,60 +55,65 @@ export default function Sobre() {
         <div className={styles.textoSecaoUm}>
           <span className={styles.badge_sobre}>
             <ChefHat size={14} />
-            PROYECTO CULINARIO & ACADÉMICO
+            {t('about.tag')}
           </span>
-          <h1 className={styles.titulo_sobre}>Sobre nosotros</h1>
-          <p>
-            Bienvenido a nuestro rincón culinario, donde la pasión por la cocina se encuentra con recetas fáciles, deliciosas y para todos los gustos.
-            Aquí encontrarás platos y propuestas tradicionales argentinos que te sorprenderán.
-          </p>
-          <p>
-            Nuestro objetivo es inspirarte a explorar nuevos sabores, valorar las raíces históricas de cada ingrediente y disfrutar del arte de cocinar en comunidad.
-          </p>
-          <p className={styles.destaque_p}>¡Descubre, cocina y comparte con nosotros!</p>
+          <h1 className={styles.titulo_sobre}>{t('about.title')}</h1>
+          <p>{t('about.p1')}</p>
+          <p>{t('about.p2')}</p>
+          <p className={styles.destaque_p}>{t('about.highlight')}</p>
 
-          {/* Destaque Acadêmico IFRN */}
+          {/* Card Institucional Minimalista — IFRN */}
           <div className={styles.card_academico}>
             <div className={styles.academico_header}>
-              <div className={styles.academico_icone}>
-                <GraduationCap size={24} />
+              <div className={styles.academico_logo_wrap}>
+                <img
+                  src="/imagens/ifrn-mark.svg"
+                  alt="Logo IFRN"
+                  className={styles.academico_logo}
+                />
               </div>
               <div>
-                <h3 className={styles.academico_titulo}>Instituto Federal do Rio Grande do Norte (IFRN)</h3>
-                <p className={styles.academico_sub}>Projeto Acadêmico de Conclusão & Ensino Técnico / Tecnológico</p>
+                <h3 className={styles.academico_titulo}>{t('about.ifrn.title')}</h3>
+                <p className={styles.academico_sub}>{t('about.ifrn.sub')}</p>
               </div>
             </div>
-            <p className={styles.academico_desc}>
-              Projeto acadêmico originalmente desenvolvido no <strong>IFRN</strong> (contribuidores originais: <strong>Jose Vine</strong> e <strong>João Victor</strong>) e posteriormente evoluído para uma arquitetura <strong>Full Stack de portfólio</strong> com backend REST em <strong>Java 17 &amp; Spring Boot</strong>, persistência relacional, segurança de uploads e suíte de testes automatizados.
-            </p>
-            <div className={styles.tags_tecnicas}>
-              <span className={styles.tag_badge}>Java 17</span>
-              <span className={styles.tag_badge}>Spring Boot 3</span>
-              <span className={styles.tag_badge}>React 18</span>
-              <span className={styles.tag_badge}>TypeScript</span>
-              <span className={styles.tag_badge}>JPA / H2 / PostgreSQL</span>
-              <span className={styles.tag_badge}>OpenAPI</span>
-              <span className={styles.tag_badge}>Docker</span>
-              <span className={styles.tag_badge}>i18n</span>
+
+            <div className={styles.academico_meta}>
+              <div className={styles.meta_item}>
+                <span className={styles.meta_label}>{t('about.ifrn.originLabel')}</span>
+                <span className={styles.meta_value}>{t('about.ifrn.originValue')}</span>
+              </div>
+              <div className={styles.meta_item}>
+                <span className={styles.meta_label}>{t('about.ifrn.authorsLabel')}</span>
+                <span className={styles.meta_value}>Jose Vine &amp; João Victor</span>
+              </div>
+              <div className={`${styles.meta_item} ${styles.meta_item_full}`}>
+                <span className={styles.meta_label}>{t('about.ifrn.evolutionLabel')}</span>
+                <span className={styles.meta_value}>{t('about.ifrn.evolutionValue')}</span>
+              </div>
+            </div>
+
+            <div className={styles.stack_line}>
+              Java 17 · Spring Boot 3 · React 18 · TypeScript · JPA · H2 / PostgreSQL · OpenAPI · Docker
             </div>
           </div>
         </div>
 
         <form className={styles.form} onSubmit={handleSubmit}>
-          <h2 className={styles.titulo_contato}>Contáctanos</h2>
-          <p className={styles.sub_contato}>¿Tienes dudas, sugerencias o una receta familiar para compartir? Escríbenos.</p>
+          <h2 className={styles.titulo_contato}>{t('about.contact.title')}</h2>
+          <p className={styles.sub_contato}>{t('about.contact.sub')}</p>
 
           {enviado ? (
             <div className={styles.mensagem_sucesso}>
               <CheckCircle2 size={32} style={{ margin: "0 auto 8px auto", display: "block" }} />
-              <strong>¡Mensaje enviado con éxito!</strong>
-              <p>Gracias por contactarnos. Te responderemos a la brevedad.</p>
+              <strong>{t('about.contact.successTitle')}</strong>
+              <p>{t('about.contact.successDesc')}</p>
             </div>
           ) : (
             <>
               <div className={styles.campos_de_nome}>
                 <div className={styles.campo_grupo}>
-                  <label htmlFor="campo-nome">Nombre de pila *</label>
+                  <label htmlFor="campo-nome">{t('about.contact.firstName')}</label>
                   <input
                     type="text"
                     id="campo-nome"
@@ -117,7 +124,7 @@ export default function Sobre() {
                   />
                 </div>
                 <div className={styles.campo_grupo}>
-                  <label htmlFor="campo-apelido">Apellido</label>
+                  <label htmlFor="campo-apelido">{t('about.contact.lastName')}</label>
                   <input
                     type="text"
                     id="campo-apelido"
@@ -129,7 +136,7 @@ export default function Sobre() {
               </div>
 
               <div className={styles.campo_grupo}>
-                <label htmlFor="campo-email">Email *</label>
+                <label htmlFor="campo-email">{t('about.contact.email')}</label>
                 <input
                   type="email"
                   id="campo-email"
@@ -141,12 +148,12 @@ export default function Sobre() {
               </div>
 
               <div className={styles.campo_grupo}>
-                <label htmlFor="campo-mensagem">Tu mensaje *</label>
+                <label htmlFor="campo-mensagem">{t('about.contact.message')}</label>
                 <textarea
                   className={styles.textarea}
                   rows={6}
                   id="campo-mensagem"
-                  placeholder="Ingresa tu pregunta o mensaje..."
+                  placeholder={t('about.contact.messagePlaceholder')}
                   required
                   value={formData.mensagem}
                   onChange={(e) => setFormData({ ...formData, mensagem: e.target.value })}
@@ -161,7 +168,7 @@ export default function Sobre() {
 
               <button type="submit" disabled={enviando} id={styles.botao} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
                 <Send size={18} />
-                <span>{enviando ? "Enviando..." : "Enviar mensaje"}</span>
+                <span>{enviando ? t('about.contact.sending') : t('about.contact.send')}</span>
               </button>
             </>
           )}

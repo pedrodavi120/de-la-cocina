@@ -28,6 +28,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -35,6 +37,7 @@ body {
   color: var(--color-text-main);
   background-color: #FAFAFA;
   overflow-x: hidden;
+  max-width: 100%;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

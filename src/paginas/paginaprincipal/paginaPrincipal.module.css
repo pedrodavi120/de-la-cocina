@@ -103,18 +103,18 @@
 }
 
 .hero_tag {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
   color: var(--color-accent);
-  background: var(--color-accent-soft);
-  padding: 6px 14px;
-  border-radius: 999px;
+  background: transparent;
+  padding: 0;
+  border: none;
   width: fit-content;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid rgba(46, 88, 52, 0.15);
 }
 
 .hero_title {
@@ -397,13 +397,13 @@
 }
 
 .video_badge {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
   color: #DC2626;
-  background: rgba(220, 38, 38, 0.1);
-  padding: 6px 14px;
-  border-radius: 999px;
+  background: transparent;
+  padding: 0;
   width: fit-content;
   display: inline-flex;
   align-items: center;
@@ -551,17 +551,14 @@
 .badge_num {
   position: absolute;
   left: 0;
-  top: 0;
-  font-size: 16px;
+  top: 2px;
+  font-size: 15px;
   font-weight: 800;
+  letter-spacing: 0.5px;
   color: var(--color-accent);
-  background: var(--color-accent-soft);
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  background: transparent;
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
 .description_text_container h3 {
@@ -658,23 +655,44 @@
 }
 
 @media (max-width: 650px) {
+  .hero_banner {
+    min-height: 340px;
+  }
+
+  .hero_banner_content {
+    padding: 28px 20px;
+    width: 100%;
+    min-width: 0;
+  }
+
   .hero_title {
-    font-size: 34px;
+    font-size: 32px;
+    overflow-wrap: break-word;
+  }
+
+  .hero_subtitle {
+    font-size: 15px;
   }
 
   .section_title_center {
-    font-size: 28px;
+    font-size: 26px;
     margin-bottom: 16px;
   }
 
   .filter_pills {
     gap: 8px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+    width: 100%;
   }
 
   .pill_button {
     font-size: 13px;
     padding: 7px 14px;
+  }
+
+  .receitas_container_header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .categorias_container {
@@ -684,6 +702,7 @@
   .hero_banner_actions {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
   }
 
   .primary_btn, .secondary_btn {
@@ -693,14 +712,36 @@
 
   .cards_grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
+  }
+
+  .recipe_mock_card {
+    padding: 18px;
   }
 
   .video_spotlight_section {
-    padding: 24px 18px;
+    padding: 22px 16px;
+  }
+
+  .video_spotlight_info {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .video_spotlight_frame {
+    width: 100%;
   }
 
   .video_spotlight_info h2 {
-    font-size: 26px;
+    font-size: 24px;
+  }
+
+  .descricao_container {
+    padding: 20px 16px;
+    gap: 24px;
+  }
+
+  .description_text_container {
+    padding-left: 34px;
   }
 }

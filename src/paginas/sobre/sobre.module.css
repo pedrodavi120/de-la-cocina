@@ -14,20 +14,19 @@
 }
 
 .badge_sobre {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
   color: var(--color-accent);
-  background: var(--color-accent-soft);
-  padding: 6px 14px;
-  border-radius: 999px;
+  background: transparent;
+  padding: 0;
+  border: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   width: fit-content;
-  max-width: max-content;
-  margin-bottom: 8px;
-  border: 1px solid rgba(46, 88, 52, 0.15);
+  margin-bottom: 4px;
 }
 
 .textoSecaoUm {
@@ -187,71 +186,102 @@
   }
 }
 
-/* Card Acadêmico de Destaque - IFRN */
+/* Card Acadêmico Minimalista — IFRN */
 .card_academico {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border: 1px solid #e2e8f0;
-  border-left: 5px solid #059669; /* Verde representativo dos Institutos Federais */
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   margin-top: 8px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
 .academico_header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.academico_icone {
-  background-color: #ecfdf5;
-  color: #059669;
-  padding: 10px;
-  border-radius: 10px;
+.academico_logo_wrap {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.academico_logo {
+  width: 34px;
+  height: auto;
+  display: block;
+}
+
 .academico_titulo {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-primary);
   margin: 0;
+  letter-spacing: -0.2px;
 }
 
 .academico_sub {
   font-size: 13px;
-  color: #64748b;
+  color: var(--color-text-light);
   margin: 2px 0 0 0;
 }
 
-.academico_desc {
-  font-size: 14.5px !important;
-  line-height: 1.6 !important;
-  color: #334155 !important;
-  margin: 0 !important;
+.academico_meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
 }
 
-.tags_tecnicas {
+.meta_item {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.tag_badge {
-  font-size: 12px;
-  font-weight: 600;
-  background-color: #ffffff;
-  color: #334155;
-  border: 1px solid #cbd5e1;
-  padding: 4px 10px;
-  border-radius: 6px;
+.meta_item_full {
+  grid-column: 1 / -1;
+}
+
+.meta_label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--color-text-light);
+}
+
+.meta_value {
+  font-size: 14px;
+  color: var(--color-text-main);
+  line-height: 1.5;
+}
+
+.stack_line {
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .card_academico {
+    padding: 20px;
+  }
+
+  .academico_meta {
+    grid-template-columns: 1fr;
+  }
 }
 
 .erro_envio {

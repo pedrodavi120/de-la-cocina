@@ -6,9 +6,11 @@ import Receita from '../../components/receita/Receita';
 import { Receitas } from '../../lib/types';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../lib/useScrollReveal';
-import { UtensilsCrossed, Sparkles } from 'lucide-react';
+import { UtensilsCrossed } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function Categorias() {
+  const { t } = useLanguage();
   const [receitas, setReceitas] = useState<Receitas[]>([]);
 
   const introReveal = useScrollReveal<HTMLElement>();
@@ -40,10 +42,10 @@ export default function Categorias() {
         <div className={styles.title_receitas}>
           <span className={styles.badge_top}>
             <UtensilsCrossed size={14} />
-            EXPLORA POR TIPO DE PLATO
+            {t('categories.tag')}
           </span>
-          <h1>Categorías Gastronómicas</h1>
-          <p>El sabor de Argentina a un clic: recetas paso a paso y la inspiración perfecta para enriquecer tu mesa.</p>
+          <h1>{t('categories.title')}</h1>
+          <p>{t('categories.subtitle')}</p>
         </div>
       </section>
 
@@ -77,8 +79,8 @@ export default function Categorias() {
         className={`${styles.recomendacao_receitas} ${recomendacaoReveal.isRevealed ? styles.revealed : styles.hidden}`}
       >
         <div className={styles.recomendacao_header}>
-          <h2>Recomendación de recetas</h2>
-          <span>Nuestros clásicos favoritos para comenzar</span>
+          <h2>{t('categories.recommended')}</h2>
+          <span>{t('categories.recommendedSub')}</span>
         </div>
         <div className={styles.receitas_container}>
           {recomendadas.map((rec) => (

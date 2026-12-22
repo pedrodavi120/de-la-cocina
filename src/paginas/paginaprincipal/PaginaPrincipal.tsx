@@ -11,7 +11,6 @@ import {
   ArrowRight, 
   Eye, 
   ChefHat, 
-  Sparkles, 
   Play, 
   CheckCircle2, 
   UtensilsCrossed, 
@@ -23,6 +22,8 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../../context/LanguageContext";
+import { safeImageUrl } from "../../lib/utils";
+import YouTubeIframe from "../../components/YoutubeIframe/YoutubeIframe";
 
 export default function PaginaPrincipal() {
   const [selectedCategoria, setSelectedCategoria] = useState<string>("Todas");
@@ -127,9 +128,10 @@ export default function PaginaPrincipal() {
         {/* Cards Grid no formato do modelo */}
         <div className={styles.cards_grid}>
           {receitasExibidas.map((receita) => {
-            const defaultImg = (receita.imagensURL && receita.imagensURL.length > 0)
-              ? receita.imagensURL[0]
-              : '/imagens/receitas/locro-criollo.png';
+            const defaultImg = safeImageUrl(
+              (receita.imagensURL && receita.imagensURL.length > 0) ? receita.imagensURL[0] : undefined,
+              '/imagens/receitas/pratos_principais.webp'
+            );
 
             return (
               <Link to={receita.path} key={receita.id} className={styles.recipe_mock_card}>
@@ -167,41 +169,34 @@ export default function PaginaPrincipal() {
           <div className={styles.video_spotlight_info}>
             <span className={styles.video_badge}>
               <Play size={14} fill="currentColor" />
-              VÍDEO OFICIAL DEL PROYECTO
+              {t('video.tag')}
             </span>
-            <h2>Alfajor Saludable con Dulce Tradicional</h2>
-            <p>
-              Acompaña la producción gastronómica oficial creada por el equipo <strong>De La Cocina</strong>. Aprende el paso a paso detallado para preparar esta delicia argentina con texturas suaves e ingredientes naturales.
-            </p>
+            <h2>{t('video.title')}</h2>
+            <p>{t('video.desc')}</p>
             <ul className={styles.video_highlights}>
               <li>
                 <CheckCircle2 size={16} color="var(--color-accent)" />
-                <span>Masa tierna con harina de avena, arroz y cacao</span>
+                <span>{t('video.bullet1')}</span>
               </li>
               <li>
                 <CheckCircle2 size={16} color="var(--color-accent)" />
-                <span>Relleno generoso de dulce de leche</span>
+                <span>{t('video.bullet2')}</span>
               </li>
               <li>
                 <CheckCircle2 size={16} color="var(--color-accent)" />
-                <span>Cobertura brillante de chocolate 70%</span>
+                <span>{t('video.bullet3')}</span>
               </li>
             </ul>
             <div style={{ marginTop: 8 }}>
               <Link to="/receita/alfajor_saludable" className={styles.primary_btn}>
-                Ver Receta & Consejos
+                {t('video.cta')}
               </Link>
             </div>
           </div>
 
           <div className={styles.video_spotlight_frame}>
             <div className={styles.video_frame_container}>
-              <iframe
-                src="https://www.youtube.com/embed/ldw_YCjtMfo"
-                title="De La Cocina - Alfajor Saludable Dulce"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+              <YouTubeIframe videoId="ldw_YCjtMfo" nomeReceita="Alfajor Saludable Dulce" />
             </div>
           </div>
         </div>
@@ -213,11 +208,11 @@ export default function PaginaPrincipal() {
       >
         <div className={styles.receitas_container_header}>
           <div>
-            <h2>Categorías Destacadas</h2>
-            <span className={styles.section_sub}>Los sabores más elegidos de nuestra tradición</span>
+            <h2>{t('featured.title')}</h2>
+            <span className={styles.section_sub}>{t('featured.subtitle')}</span>
           </div>
           <Link id={styles.botao_ver_mais} to="/categorias">
-            Ver todas las categorías
+            {t('featured.viewAll')}
           </Link>
         </div>
         <div className={styles.categorias_container}>
@@ -240,18 +235,18 @@ export default function PaginaPrincipal() {
         <div className={styles.texts_container}>
           <div className={styles.description_text_container}>
             <span className={styles.badge_num}>01</span>
-            <h3>Disfruta la cocina argentina</h3>
-            <p>Descubre los sabores únicos de Argentina con nuestras recetas tradicionales y modernas. Desde el clásico asado hasta las deliciosas empanadas, explora lo mejor de nuestra gastronomía.</p>
+            <h3>{t('story.1.title')}</h3>
+            <p>{t('story.1.desc')}</p>
           </div>
           <div className={styles.description_text_container}>
             <span className={styles.badge_num}>02</span>
-            <h3>Dulzura argentina: Postres que conquistan</h3>
-            <p>¿Te apasionan los postres? Aprende a preparar alfajores, flanes y otros dulces típicos que reflejan nuestra rica historia culinaria.</p>
+            <h3>{t('story.2.title')}</h3>
+            <p>{t('story.2.desc')}</p>
           </div>
           <div className={styles.description_text_container}>
             <span className={styles.badge_num}>03</span>
-            <h3>Sabores regionales que cuentan historias</h3>
-            <p>Sumérgete en la cocina regional y conoce los secretos detrás de platos como el locro, las humitas y los tamales, herencia de nuestras raíces indígenas y criollas.</p>
+            <h3>{t('story.3.title')}</h3>
+            <p>{t('story.3.desc')}</p>
           </div>
         </div>
         <div className={styles.descricao_imagem_container}>
@@ -264,8 +259,8 @@ export default function PaginaPrincipal() {
         className={`${styles.feedbacks_container} ${feedbacksReveal.isRevealed ? styles.revealed : styles.hidden}`}
       >
         <div className={styles.feedbacks_header}>
-          <h2>Experiencias en la Cocina</h2>
-          <span className={styles.section_sub}>Comentarios de quienes ya cocinaron con nosotros</span>
+          <h2>{t('reviews.title')}</h2>
+          <span className={styles.section_sub}>{t('reviews.subtitle')}</span>
         </div>
         <div className={styles.feedbacks_listing}>
           <Feedback 

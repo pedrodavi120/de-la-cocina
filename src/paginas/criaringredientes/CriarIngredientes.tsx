@@ -3,7 +3,7 @@ import styles from "./criar-ingredientes.module.css";
 import { useNavigate } from "react-router-dom";
 import { ImagePlus, X } from "lucide-react";
 import { generatePath, gerarIdNumerico } from "../../lib/utils";
-import { uploadImages } from "../../lib/api";
+import { createIngrediente, uploadImages } from "../../lib/api";
 import { data } from "../../lib/data";
 
 export default function CriarIngredientes() {
@@ -39,7 +39,7 @@ export default function CriarIngredientes() {
     setIsSubmitting(true);
 
     try {
-      let finalImageUrl = "/imagens/ingredientes/cebolla.jpg";
+      let finalImageUrl = "/imagens/ingredientes/cebolla.webp";
 
       if (image) {
         const uploaded = await uploadImages([image]);
@@ -48,11 +48,16 @@ export default function CriarIngredientes() {
         }
       }
 
-      const novoIngrediente = {
-        id: gerarIdNumerico(),
+      const payload = {
         nome: nome.trim(),
         imagemURL: finalImageUrl,
         path: generatePath('ingrediente', nome.trim()),
+      };
+
+      const createdRemote = await createIngrediente(payload);
+      const novoIngrediente = createdRemote || {
+        id: gerarIdNumerico(),
+        ...payload,
       };
 
       const stored = localStorage.getItem('data');

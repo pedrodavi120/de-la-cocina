@@ -136,3 +136,77 @@ export const gerarIdNumerico = (tamanho: number = 6): number => {
   }
   return parseInt(id);
 }
+
+const DEFAULT_SAFE_IMAGE = '/imagens/receitas/pratos_principais.webp';
+
+/**
+ * Validates and sanitizes image URLs to block active schemes (javascript:, vbscript:, data:image/svg+xml).
+ */
+export const safeImageUrl = (url: string | undefined | null, fallback: string = DEFAULT_SAFE_IMAGE): string => {
+  if (!url || typeof url !== 'string') return fallback;
+  const trimmed = url.trim();
+  if (!trimmed) return fallback;
+
+  const lower = trimmed.toLowerCase();
+  if (lower.startsWith('javascript:') || lower.startsWith('vbscript:') || lower.startsWith('data:image/svg')) {
+    return fallback;
+  }
+
+  // Allow same-origin relative paths (but reject protocol-relative //evil.com)
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed;
+  }
+
+  // Allow safe raster data URLs for local offline fallback
+  if (
+    lower.startsWith('data:image/png;base64,') ||
+    lower.startsWith('data:image/jpeg;base64,') ||
+    lower.startsWith('data:image/jpg;base64,') ||
+    lower.startsWith('data:image/webp;base64,') ||
+    lower.startsWith('data:image/gif;base64,')
+  ) {
+    return trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:') {
+      return trimmed;
+    }
+    if (parsed.protocol === 'http:' && (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1')) {
+      return trimmed;
+    }
+  } catch {
+    return fallback;
+  }
+
+  return fallback;
+};
+
+/**
+ * Extracts and strictly validates an 11-character YouTube video ID from an ID or URL.
+ */
+export const extractYouTubeId = (input: string | undefined | null): string => {
+  if (!input || typeof input !== 'string') return '';
+  const trimmed = input.trim();
+  if (!trimmed) return '';
+
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+    return trimmed;
+  }
+
+  const patterns = [
+    /(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?(?:.*&)?v=([a-zA-Z0-9_-]{11})/,
+    /(?:https?:\/\/)?(?:www\.)?youtube\.com\/(?:embed|shorts|v)\/([a-zA-Z0-9_-]{11})/,
+    /(?:https?:\/\/)?youtu\.be\/([a-zA-Z0-9_-]{11})/,
+  ];
+
+  for (const regex of patterns) {
+    const match = trimmed.match(regex);
+    if (match && match[1]) {
+      return match[1];
+    }
+  }
+
+  return '';
+};

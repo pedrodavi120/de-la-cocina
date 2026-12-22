@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import styles from '../criaringredientes/criar-ingredientes.module.css';
 import { Ingrediente } from '../../lib/types';
 import { ImagePlus, X } from "lucide-react";
-import { uploadImages } from '../../lib/api';
+import { updateIngrediente, uploadImages } from '../../lib/api';
 import { data } from '../../lib/data';
 
 export default function EditarIngrediente() {
@@ -45,7 +45,7 @@ export default function EditarIngrediente() {
     setIsSubmitting(true);
 
     try {
-      let finalImageUrl = imagePreview || "/imagens/ingredientes/cebolla.jpg";
+      let finalImageUrl = imagePreview || "/imagens/ingredientes/cebolla.webp";
 
       if (image) {
         const uploaded = await uploadImages([image]);
@@ -60,11 +60,13 @@ export default function EditarIngrediente() {
 
       const idx = dados.ingredientes.findIndex((i: Ingrediente) => i.id === parseInt(idIngrediente || ''));
       if (idx !== -1) {
-        dados.ingredientes[idx] = {
+        const updatedPayload = {
           ...dados.ingredientes[idx],
           nome: nome.trim(),
           imagemURL: finalImageUrl,
         };
+        const updatedRemote = await updateIngrediente(updatedPayload.id, updatedPayload);
+        dados.ingredientes[idx] = updatedRemote || updatedPayload;
 
         // Atualiza também referências dentro das receitas se o nome mudou
         if (ingrediente && ingrediente.nome !== nome.trim()) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from "./receita.module.css";
-import { formatarTempo } from '../../lib/utils';
+import { formatarTempo, safeImageUrl } from '../../lib/utils';
 import { Receitas as ReceitaType } from '../../lib/types';
 import { ShoppingBag, Clock, ChevronRight } from 'lucide-react';
 
@@ -9,9 +9,10 @@ interface ReceitaProps {
 }
 
 export default function Receita({ receita }: ReceitaProps) {
-  const defaultImage = (receita.imagensURL && receita.imagensURL.length > 0)
-    ? receita.imagensURL[0]
-    : '/imagens/receitas/locro-criollo.png';
+  const defaultImage = safeImageUrl(
+    (receita.imagensURL && receita.imagensURL.length > 0) ? receita.imagensURL[0] : undefined,
+    '/imagens/receitas/pratos_principais.webp'
+  );
 
   const ingredientesCount = receita.ingredientes ? receita.ingredientes.length : 0;
   const tempoStr = receita.tempoDePreparacao ? formatarTempo(receita.tempoDePreparacao) : 'N/A';

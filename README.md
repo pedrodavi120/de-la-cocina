@@ -1,211 +1,270 @@
-# De La Cocina: Plataforma Web Interativa para Disseminacao e Gestao da Gastronomia Tradicional Argentina
+# De La Cocina
 
-## Instituto Federal de Educacao, Ciencia e Tecnologia do Rio Grande do Norte (IFRN)
-### Projeto Final de Conclusao de Curso / Projeto de Ensino
+Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastronomia tradicional argentina.
 
----
+> **Origem Acadêmica e Evolução para Portfólio**
+> Este projeto nasceu originalmente como um **projeto acadêmico no Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN)** e foi posteriormente **rearquitetado e evoluído para um desenvolvimento Full Stack de portfólio** — substituindo o antigo servidor de upload em Node.js/Express por uma **API REST robusta em Java 17 + Spring Boot 3.4**, persistência relacional (JPA / H2 / PostgreSQL), validação e hardening de segurança, testes automatizados, Docker e CI/CD.
+>
+> **Contribuidores Originais (IFRN):** **Jose Vine** e **João Victor**.
 
-## Resumo
-
-O projeto **De La Cocina** consiste em uma aplicacao web desenvolvida no ambito academico do Instituto Federal de Educacao, Ciencia e Tecnologia do Rio Grande do Norte (IFRN). A plataforma tem como objetivo central catalogar, preservar e divulgar receitas, ingredientes e aspectos culturais associados a rica culinaria argentina. O sistema integra interfaces intuitivas para navegacao publica de conteudos gastronomicos e funcionalidades operacionais para gestao completa (criacao, edicao, exclusao e busca semantica) de receitas e ingredientes culinarios.
-
----
-
-## 1. Introducao e Justificativa
-
-A culinaria tradicional representa um patrimonio imaterial de valor historico, antropologico e cultural. A gastronomia da Argentina resulta da simbiose entre as tradicoes originarias dos povos indigenas (como guaranis e mapuches) e correntes migratorias europeias, destacando-se as influencias espanhola e italiana. Elementos como o asado gaucho, as empanadas regionais, o locro criollo e sobremesas iconicas como os alfajores exigem registro descritivo preciso acerca de seus ingredientes, tecnicas de coccao e variacoes.
-
-Neste contexto, o presente projeto foi concebido para atender a duas demandas essenciais:
-1. **Disseminacao cultural e gastronomica:** proporcionar aos usuarios um ambiente digital acessivel, rico em contexto historico, recomendacoes nutricionais e orientacoes praticas.
-2. **Aplicacao pratica de engenharia de software e desenvolvimento web:** consolidar competencias tecnicas multidisciplinares englobando arquitetura frontend orientada a componentes, reatividade em tempo real, persistencia local de dados e integracao assincrona com servicos backend para transferencia de midias.
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot 3.4](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)
+![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ---
 
-## 2. Objetivos
+## Sumário
 
-### 2.1. Objetivo Geral
-Desenvolver e implementar uma aplicacao web full stack, responsiva e performatica, voltada a documentacao, consulta e gerenciamento de preparacoes culinarias e ingredientes da culinaria argentina.
-
-### 2.2. Objetivos Especificos
-- Prover um catalogo estruturado por categorias alimentares (carnes, entradas, doces, acompanhamentos, paes e empanadas, bebidas, molhos e opcoes vegetarianas).
-- Implementar mecanismos de busca em tempo real com algoritmo de filtragem instantanea por proximidade nominal e categorica.
-- Viabilizar modulos completos de gestao de dados (CRUD - Criacao, Leitura, Atualizacao e Exclusao) para receitas culinarias e insumos/ingredientes.
-- Possibilitar a reordenacao dinamica de passos metodologicos e ingredientes por meio de interacoes intuitivas de arrastar e soltar (drag and drop).
-- Integrar midias audiovisuais, incluindo visualizadores de alta resolucao em carrossel interativo com ampliacao em tela cheia (lightbox com zoom) e reprodutores de tutoriais do YouTube via iframe incorporado.
-- Adotar principios ergonomicos de Interface Humano-Computador (IHC), garantindo legibilidade, consistencia visual e responsividade em multiplos formatos de tela.
-
----
-
-## 3. Arquitetura e Modelagem do Sistema
-
-A solucao adota uma arquitetura desacoplada dividida em camada de apresentacao (Single Page Application - SPA) e camada de servicos estaticos/backend para ingestao de midia:
-
-### 3.1. Frontend (Camada de Apresentacao)
-- **Framework e Biblioteca Base:** React 18 com Vite como ferramenta de empacotamento rapido (HMR e bundling otimizado).
-- **Tipagem e Confiabilidade:** TypeScript em conjunto com JavaScript moderno (ES Modules).
-- **Roteamento Dinamico:** React Router DOM (v7) com configuracao de rotas declarativas e parametrizacao de entidades via URL amigavel (slugs e identificadores numericos).
-- **Estilizacao e Design System:** CSS Modules e variaveis CSS (Vanilla CSS), prevenindo conflitos globais de escopo e implementando microinteracoes suaves, tipografia refinada (Inter e Poppins) e paleta cromatica neutra com alto contraste.
-- **Componentes Especializados:**
-  - `Swiper` e `Yet-Another-React-Lightbox`: renderizacao performatica de galerias e zoom de imagens em alta definicao.
-  - `react-beautiful-dnd`: manipulacao vetorial e reordenacao visual de etapas de preparo e listas de insumos.
-  - `SearchBar`: componente de autocompletar com temporizacao debounce (300ms) para consultas instantaneas.
-
-### 3.2. Persistencia de Dados e Sincronizacao
-- Armazenamento em memoria persistente no navegador via `LocalStorage`, contendo schema normalizado de categorias, receitas e ingredientes pre-carregados a partir de conjunto amostral (`data.js`).
-- Inicializacao deterministica: deteccao automatica de estado e carga inicial de dados no primeiro ciclo de vida da aplicacao.
-
-### 3.3. Backend (Servico de Upload e Midias)
-- Ambiente Node.js com framework Express.
-- Gerenciamento de transferencias de arquivos multipart/form-data via `multer`, com gravacao estruturada no sistema de arquivos e fornecimento de URLs publicas estaticas com suporte a CORS.
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Arquitetura](#arquitetura)
+- [Stack Tecnológica](#stack-tecnológica)
+- [Funcionalidades](#funcionalidades)
+- [API REST & Swagger](#api-rest--swagger)
+- [Como Executar Localmente](#como-executar-localmente)
+- [Executar com Docker](#executar-com-docker)
+- [Testes e Qualidade](#testes-e-qualidade)
+- [Segurança](#segurança)
+- [Contribuidores](#contribuidores)
+- [Como Contribuir](#como-contribuir)
+- [Roadmap](#roadmap)
+- [Licença](#licença)
 
 ---
 
-## 4. Estrutura de Diretorios
+## Sobre o Projeto
+
+**De La Cocina** cataloga receitas, ingredientes e contexto histórico da culinária argentina (como *Locro Criollo*, *Empanadas*, *Parrilla*, *Alfajor*, *Chimichurri* e *Dulce de Leche*), permitindo consulta interativa por categoria, busca instantânea e gerenciamento completo (CRUD) de receitas e ingredientes.
+
+A evolução de portfólio manteve o design visual e a resiliência offline do projeto acadêmico original, adicionando uma camada de backend profissional em **Java / Spring Boot** com sincronização transparente entre API REST e cache local (`localStorage`).
+
+---
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    U[Usuário / Navegador] --> FE[Frontend SPA<br/>React 18 + Vite + TypeScript]
+    FE -->|REST JSON / Multipart<br/>VITE_API_BASE_URL| API[Backend REST<br/>Java 17 + Spring Boot 3.4]
+    FE -.->|Fallback offline| LS[(localStorage)]
+    API --> SVC[Camada de Serviços<br/>Catalogo / FileStorage / Contato]
+    SVC --> JPA[Spring Data JPA / Hibernate]
+    JPA --> DB[(H2 Dev / PostgreSQL Prod)]
+    SVC --> FS[(Uploads Validados<br/>MIME + Magic Bytes)]
+```
+
+### Estrutura do Repositório
 
 ```text
-DeLaCocina/
-|-- backend/                        # Servidor Node.js / Express
-|   |-- uploads/                    # Diretorio de armazenamento de midias
-|   |-- package.json                # Dependencias do servico de upload
-|   `-- server.js                   # Rotas de upload multipart e servico estatico
-|-- public/                         # Ativos estaticos servidos diretamente
-|   |-- favicon-la-cocina.png       # Identidade visual da aplicacao
-|   `-- imagens/                    # Imagens de categorias, receitas e icones
-|-- src/
-|   |-- assets/                     # Recursos graficos e ilustracoes
-|   |-- components/                 # Componentes reutilizaveis da aplicacao
-|   |   |-- carrossel/              # Carrossel interativo de midias com lightbox
-|   |   |-- categoria/              # Cartao de categoria de receitas
-|   |   |-- categoriaPaginaPrincipal/ # Cartao de destaque da pagina inicial
-|   |   |-- feedback/               # Cartao de depoimento de usuarios
-|   |   |-- footer/                 # Rodape institucional e links sociais
-|   |   |-- header/                 # Barra de navegacao, busca e menu responsivo
-|   |   |-- ingrediente/            # Cartao visual de ingrediente catalogado
-|   |   |-- InputIngrediente/       # Formularios para compor lista de ingredientes
-|   |   |-- inputPasso/             # Linha editavel de modo de preparo
-|   |   |-- listagemDeIngredientes/ # Grade de apresentacao de insumos
-|   |   |-- listagemdereceitas/     # Listagem das categorias gastronomicas
-|   |   |-- receita/                # Cartao de receita com metadados (tempo, porcoes)
-|   |   |-- searchBar/              # Mecanismo de busca preditiva e debounce
-|   |   `-- YoutubeIframe/          # Integracao com videos tutoriais
-|   |-- lib/                        # Constantes, dados seminais, tipos e utilitarios
-|   |   |-- constants.ts            # Unidades de medida suportadas
-|   |   |-- data.js                 # Base seminal com informacoes culinarias
-|   |   |-- types.ts                # Definicoes estruturais e interfaces TypeScript
-|   |   `-- utils.ts                # Formatacao numerica, fracoes, slugs e datas
-|   |-- paginas/                    # Visualizacoes e rotas da aplicacao
-|   |   |-- categorias/             # Pagina de exibicao das categorias e historia culinaria
-|   |   |-- CriarReceitas/          # Formulario de publicacao e submissao de receitas
-|   |   |-- criaringredientes/      # Formulario de inclusao de novos ingredientes
-|   |   |-- EditarReceitas/         # Atualizacao cadastral de receitas existentes
-|   |   |-- editarIngrediente/      # Atualizacao cadastral de ingredientes
-|   |   |-- ingredientes/           # Catalogo geral de ingredientes
-|   |   |-- paginaprincipal/        # Portal de entrada e destaques da plataforma
-|   |   |-- receita/                # Visualizacao detalhada de receita individual
-|   |   |-- receitas/               # Listagem de receitas por categoria selecionada
-|   |   |-- sobre/                  # Secao institucional, historia e contato
-|   |   `-- viewIngrediente/        # Detalhes do ingrediente e receitas associadas
-|   |-- App.css                     # Estilos complementares de integracao
-|   |-- App.jsx                     # Roteador central e layout da aplicacao
-|   |-- index.css                   # Variaveis globais, reset e tipografia
-|   `-- main.jsx                    # Ponto de entrada do React no DOM
-|-- index.html                      # Documento HTML principal
-|-- package.json                    # Dependencias do ecossistema React / Vite
-`-- vite.config.js                  # Configuracoes do compilador Vite
+de-la-cocina/
+├── .github/
+│   ├── ISSUE_TEMPLATE/         # Templates de bug e feature request
+│   ├── workflows/ci.yml        # Pipeline CI (Frontend + Backend)
+│   └── PULL_REQUEST_TEMPLATE.md
+├── backend/                    # API REST Java 17 + Spring Boot 3.4
+│   ├── src/main/java/br/edu/ifrn/delacocina/
+│   │   ├── config/             # CORS, Security Headers, Static Uploads, DataSeeder, OpenAPI
+│   │   ├── controller/         # Catalogo, Upload, Contato e GlobalExceptionHandler
+│   │   ├── dto/                # Java Records + Bean Validation
+│   │   ├── exception/          # Exceções de domínio
+│   │   ├── model/              # Entidades JPA
+│   │   ├── repository/         # Spring Data Repositories
+│   │   └── service/            # Regras de negócio e upload seguro
+│   ├── src/main/resources/     # application.properties, prod profile, seed-data.json
+│   ├── src/test/java/          # Testes de integração com MockMvc
+│   ├── Dockerfile              # Build multi-stage com usuário non-root
+│   ├── mvnw / mvnw.cmd         # Maven Wrapper
+│   └── pom.xml
+├── public/                     # Assets estáticos (imagens e favicon)
+├── src/                        # Frontend React 18 + Vite + TypeScript
+│   ├── components/             # Header, Footer, Carrossel, SearchBar, YouTubeIframe, etc.
+│   ├── context/                # Internacionalização (i18n)
+│   ├── lib/                    # api.ts, utils.ts, types.ts, data.js, testes Vitest
+│   └── paginas/                # Páginas e fluxos CRUD
+├── Dockerfile                  # Build SPA + Nginx com headers de segurança
+├── docker-compose.yml          # Orquestração Full Stack (+ profile postgres)
+├── nginx.conf                  # Configuração Nginx + CSP
+├── .env.example                # Variáveis de ambiente de referência
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── SECURITY.md
+└── README.md
 ```
 
 ---
 
-## 5. Requisitos e Instalacao do Ambiente
+## Stack Tecnológica
 
-### 5.1. Pre-requisitos
-- Node.js (versao 18.x ou superior recomendada)
-- Gerenciador de pacotes npm (versao 9.x ou superior)
-- Navegador web compativel com padroes ECMAScript modernos
+### Backend
+- **Java 17 (LTS)** & **Spring Boot 3.4.4**
+- **Spring Web** (API REST) + **Spring Data JPA / Hibernate**
+- **H2 Database** (desenvolvimento/testes) & **PostgreSQL** (profile `prod`)
+- **Jakarta Bean Validation** & RFC 7807 `ProblemDetail`
+- **Springdoc OpenAPI / Swagger UI** (`2.8.5`)
+- **Spring Boot Actuator** (`/actuator/health`)
+- **JUnit 5 + Spring Boot Test + MockMvc**
 
-### 5.2. Instalacao das Dependencias
+### Frontend
+- **React 18** + **Vite 6** + **TypeScript**
+- **React Router DOM v7** (rotas dinâmicas e lazy loading)
+- **CSS Modules** (design system próprio preservado)
+- **Swiper**, **Yet Another React Lightbox**, **react-beautiful-dnd**, **Lucide Icons**
+- **Vitest** (testes unitários de utilitários e sanitização)
 
-1. Clone o repositorio para o seu ambiente local:
+### Infraestrutura & Qualidade
+- **Docker** (multi-stage builds, runtime non-root no backend e Nginx com CSP no frontend)
+- **Docker Compose** (H2 padrão + profile opcional `postgres`)
+- **GitHub Actions CI** (lint, testes e build de frontend e backend)
+
+---
+
+## Funcionalidades
+
+- **Catálogo de Receitas por Categoria:** 9 categorias tradicionais, 7 receitas detalhadas e 34 ingredientes carregados automaticamente via `DataSeeder` a partir de `seed-data.json`.
+- **Busca Instantânea:** filtragem em tempo real por nome, descrição e categoria (`SearchBar` + endpoint `GET /api/v1/receitas?q=...`).
+- **CRUD Completo:** criação, edição, visualização e exclusão de receitas e ingredientes com reordenação por *drag and drop*.
+- **Navegação Cruzada:** cada ingrediente lista automaticamente as receitas que o utilizam.
+- **Upload Seguro de Imagens:** validação por allowlist de MIME/extensão, assinatura binária (*magic bytes*), bloqueio de SVG/HTML/JS, UUID no nome do arquivo e proteção contra *path traversal*.
+- **Mídia Enriquecida:** carrossel com zoom em lightbox e vídeos incorporados via `youtube-nocookie.com` com validação estrita de ID.
+- **Formulário de Contato Persistido:** endpoint `POST /api/v1/contato` com validação e armazenamento no banco de dados.
+- **Resiliência Offline:** caso o backend não esteja em execução, o frontend mantém operação transparente com cache em `localStorage`.
+
+---
+
+## API REST & Swagger
+
+Com o backend ativo em `http://localhost:8080`:
+
+- **Swagger UI:** `http://localhost:8080/swagger-ui.html`
+- **OpenAPI JSON:** `http://localhost:8080/v3/api-docs`
+- **Health Check:** `http://localhost:8080/actuator/health`
+
+### Principais Endpoints
+
+| Método | Rota | Descrição |
+| ------ | ---- | --------- |
+| `GET` | `/api/v1/bootstrap` | Retorna categorias, receitas e ingredientes iniciais |
+| `GET` | `/api/v1/categorias` | Lista todas as categorias |
+| `GET` | `/api/v1/receitas` | Lista receitas (filtros opcionais: `q`, `categoriaPath`) |
+| `GET` | `/api/v1/receitas/{id}` | Busca receita por ID |
+| `GET` | `/api/v1/receitas/by-path?path=...` | Busca receita por slug/path |
+| `POST` | `/api/v1/receitas` | Cria nova receita |
+| `PUT` | `/api/v1/receitas/{id}` | Atualiza receita |
+| `DELETE` | `/api/v1/receitas/{id}` | Remove receita |
+| `GET` | `/api/v1/ingredientes` | Lista ingredientes |
+| `GET` | `/api/v1/ingredientes/{id}` | Busca ingrediente por ID |
+| `GET` | `/api/v1/ingredientes/by-path?path=...` | Busca ingrediente por slug/path |
+| `POST` | `/api/v1/ingredientes` | Cria novo ingrediente |
+| `PUT` | `/api/v1/ingredientes/{id}` | Atualiza ingrediente |
+| `DELETE` | `/api/v1/ingredientes/{id}` | Remove ingrediente e desvincula de receitas |
+| `POST` | `/api/v1/uploads` | Upload de até 10 imagens (também aceita `/upload`) |
+| `POST` | `/api/v1/contato` | Registra mensagem de contato |
+
+---
+
+## Como Executar Localmente
+
+### Pré-requisitos
+- **Java 17+**
+- **Node.js 20+** e **npm 9+**
+
+### 1. Clonar e configurar variáveis
 ```bash
-git clone https://github.com/seu-usuario/de-la-cocina.git
+git clone https://github.com/pedrodavi120/de-la-cocina.git
 cd de-la-cocina
+cp .env.example .env
 ```
 
-2. Instale as dependencias do modulo frontend:
-```bash
-npm install
-```
-
-3. Instale as dependencias do servico backend:
+### 2. Iniciar o Backend (Java / Spring Boot)
+No Linux/macOS:
 ```bash
 cd backend
-npm install
-cd ..
+./mvnw spring-boot:run
 ```
-
----
-
-## 6. Execucao da Aplicacao
-
-Para a utilizacao integral de todas as capacidades (incluindo o envio e armazenamento de arquivos de imagem locais), recomenda-se a inicializacao simultanea do frontend e do servidor backend.
-
-### 6.1. Inicializacao do Servidor Backend
-Em um terminal aberto no diretorio raiz:
-```bash
+No Windows PowerShell:
+```powershell
 cd backend
-node server.js
+.\mvnw.cmd spring-boot:run
 ```
-O servico sera disponibilizado no endereco `http://localhost:3000`.
+API disponível em `http://localhost:8080`.
 
-### 6.2. Inicializacao do Servidor Frontend de Desenvolvimento
-Em outro terminal no diretorio raiz do projeto:
+### 3. Iniciar o Frontend (React / Vite)
+Em outro terminal, na raiz do projeto:
 ```bash
+npm install
 npm run dev
 ```
-A aplicacao sera executada em modo de desenvolvimento (por padrao em `http://localhost:5173`).
+Aplicação disponível em `http://localhost:5173`.
 
-### 6.3. Compilacao para Producao
-Para gerar os artefatos estaticos minificados e otimizados:
+---
+
+## Executar com Docker
+
 ```bash
+docker compose up --build
+```
+
+- Frontend: `http://localhost:8088`
+- Backend API: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+
+Para subir com PostgreSQL opcional:
+```bash
+docker compose --profile postgres up --build
+```
+
+---
+
+## Testes e Qualidade
+
+### Frontend
+```bash
+npm run lint
+npm test
 npm run build
 ```
-Os arquivos finais serao gerados no diretorio `dist/`.
+
+### Backend
+```bash
+cd backend
+./mvnw test -B        # Linux/macOS
+.\mvnw.cmd test -B    # Windows PowerShell
+```
 
 ---
 
-## 7. Principais Funcionalidades Implementadas
+## Segurança
 
-1. **Catalogo de Receitas por Categoria:**
-   Segmentacao sistematizada de pratos tradicionais com informacoes de tempo de preparo, numero de porcoes, lista de ingredientes, instrucoes sequenciais passo a passo, substituicoes sugeridas e dicas culinarias.
-
-2. **Catalogo Cruzado de Insumos (Ingredientes):**
-   Mapeamento de ingredientes com identificacao visual e navegacao bidirecional: ao acessar um ingrediente, o sistema identifica e lista todas as receitas cadastradas que demandam aquele item especifico.
-
-3. **Pesquisa Instantanea de Receitas:**
-   Busca dinamica no cabecalho que efetua consulta por correspondencia de caracteres, exibindo miniatura, titulo e categoria, com suporte a selecao via teclado ou mouse.
-
-4. **Gerenciamento de Conteudo (CRUD):**
-   - Criacao e edicao dinamica de receitas com formularios guiados e validacao de campos obrigatorios.
-   - Adicao de novos ingredientes ao acervo comum da plataforma.
-   - Reordenacao de instrucoes e ingredientes com persistencia estruturada.
-   - Exclusao segura com solicitacao previa de confirmacao de acao pelo operador.
-
-5. **Apresentacao Visual com Suporte a Midia Enriquecida:**
-   - Visualizacao de fotos em alta resolucao com carrossel tátil.
-   - Ampliacao com controle de escala em modal escuro (lightbox com zoom).
-   - Execucao de videos demonstrativos incorporados diretamente do YouTube.
+Consulte [SECURITY.md](SECURITY.md) para a política de reporte de vulnerabilidades e a lista de controles implementados (validação de uploads via magic bytes, bloqueio de SVG/XSS, sanitização de URLs e IDs de YouTube, CORS por allowlist, headers de segurança e RFC 7807 `ProblemDetail` sem vazamento de stack traces).
 
 ---
 
-## 8. Consideracoes Finais e Contribuicoes Academicas
+## Contribuidores
 
-O desenvolvimento do sistema **De La Cocina** possibilitou articular preceitos fundamentais da Ciencia da Computacao e do Desenvolvimento Web moderno com a divulgacao cultural. Os desafios contemplaram a arquitetura orientada a componentes, integracao com APIs HTTP, normalizacao de dados em armazenamento no lado do cliente, padronizacao de interfaces conforme heurísticas de usabilidade e implementacao de layouts responsivos sem dependencia de frameworks de utilitarios pesados.
-
-O codigo-fonte disponibilizado reflete as boas praticas de engenharia de software preconizadas nos cursos de formacao do IFRN, constituindo base solida para trabalhos futuros de expansao em persistencia remota (bancos de dados relacionais ou NoSQL) e sistemas de autenticacao de usuarios.
+- **Jose Vine** — *Contribuidor original (Projeto Acadêmico IFRN)*
+- **João Victor** — *Contribuidor original (Projeto Acadêmico IFRN)*
+- **Pedro Davi** — *Evolução Full Stack para portfólio (Java 17 / Spring Boot, segurança, testes, Docker e CI)*
 
 ---
 
-## Licenca e Vinculacao Institucional
+## Como Contribuir
 
-Projeto desenvolvido no ambito do **Instituto Federal de Educacao, Ciencia e Tecnologia do Rio Grande do Norte (IFRN)**.
-Distribuido para fins estritamente educacionais e cientificos.
+Contribuições são bem-vindas! Leia [CONTRIBUTING.md](CONTRIBUTING.md) e siga nosso [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+---
+
+## Roadmap
+
+- [ ] Autenticação e autorização com Spring Security (JWT / OAuth2)
+- [ ] Armazenamento de imagens em object storage (S3 / Cloudflare R2)
+- [ ] Paginação e ordenação nos endpoints de listagem
+- [ ] Migrations versionadas com Flyway
+
+---
+
+## Licença
+
+Distribuído sob a licença **MIT**. Veja [LICENSE](LICENSE) para mais detalhes.

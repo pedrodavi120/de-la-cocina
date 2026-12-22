@@ -4,6 +4,8 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import Receita from '../../components/receita/Receita';
 import { Ingrediente as IngredienteType, Receitas as ReceitaType } from '../../lib/types';
 import { data } from '../../lib/data';
+import { deleteIngrediente } from '../../lib/api';
+import { safeImageUrl } from '../../lib/utils';
 import { Edit3, Trash2 } from 'lucide-react';
 
 export default function Ingrediente() {
@@ -46,11 +48,12 @@ export default function Ingrediente() {
     }
   }, [location.pathname]);
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!ingrediente) return;
     const response = window.confirm(`¿Estás seguro de que deseas eliminar el ingrediente "${ingrediente.nome}"?`);
     if (response) {
       try {
+        await deleteIngrediente(ingrediente.id);
         const stored = localStorage.getItem('data');
         const dados = stored ? JSON.parse(stored) : { ...data };
         dados.ingredientes = (dados.ingredientes || []).filter(
@@ -88,7 +91,7 @@ export default function Ingrediente() {
           </section>
 
           <section className={styles.image_container}>
-            <img src={ingrediente.imagemURL} alt={ingrediente.nome} />
+            <img src={safeImageUrl(ingrediente.imagemURL, '/imagens/ingredientes/cebolla.webp')} alt={ingrediente.nome} />
           </section>
 
           <section className={styles.receitas_header_container}>

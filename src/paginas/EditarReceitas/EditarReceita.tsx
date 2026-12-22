@@ -6,8 +6,8 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import InputPasso from "../../components/inputPasso/inputPasso";
 import { data } from "../../lib/data";
 import { ImagePlus, X } from "lucide-react";
-import { extrairHorasMinutos, formatarHorario, generatePath } from "../../lib/utils";
-import { uploadImages } from "../../lib/api";
+import { extrairHorasMinutos, formatarHorario, generatePath, extractYouTubeId } from "../../lib/utils";
+import { updateReceita, uploadImages } from "../../lib/api";
 import { Ingrediente, Receitas } from "../../lib/types";
 
 export default function EditarReceita() {
@@ -186,14 +186,7 @@ export default function EditarReceita() {
       return;
     }
 
-    let videoId = '';
-    if (link.trim()) {
-      const regex = /(?:https?:\/\/(?:www\.)?youtube\.com\/(?:[^\/\n\s]+\/\S+|(?:v|e(?:mbed)?)\/|(?:watch\?v=))([a-zA-Z0-9_-]{11}))/;
-      const match = link.match(regex);
-      if (match && match[1]) {
-        videoId = match[1];
-      }
-    }
+    const videoId = extractYouTubeId(link);
 
     setIsSubmitting(true);
 
@@ -203,7 +196,7 @@ export default function EditarReceita() {
         novasImagens = await uploadImages(images);
       }
       const imagensFinais = [...imagensExistentes, ...novasImagens];
-      const imagensParaSalvar = imagensFinais.length > 0 ? imagensFinais : ["/imagens/receitas/locro-criollo.png"];
+      const imagensParaSalvar = imagensFinais.length > 0 ? imagensFinais : ["/imagens/receitas/pratos_principais.webp"];
 
       const ingredientesFormatados = ingredientes.map(({ nome, quantidade, medicao }) => {
         const achado = dataIngredientes.find((i) => i.nome.toLowerCase() === nome.toLowerCase());
@@ -211,7 +204,7 @@ export default function EditarReceita() {
           ingrediente: {
             id: achado ? achado.id : 0,
             nome: nome,
-            imagemURL: achado ? achado.imagemURL : "/imagens/ingredientes/cebolla.jpg",
+            imagemURL: achado ? achado.imagemURL : "/imagens/ingredientes/cebolla.webp",
             path: achado ? achado.path : generatePath('ingrediente', nome),
           },
           quantidade: Number(quantidade) || 1,
@@ -227,7 +220,7 @@ export default function EditarReceita() {
 
       if (index !== -1) {
         const receitaAntiga = store.receitas[index];
-        store.receitas[index] = {
+        const receitaPayload = {
           ...receitaAntiga,
           nome: titulo,
           categoria: data.categorias.find((c) => c.titulo === categoria) || receitaAntiga.categoria,
@@ -242,6 +235,9 @@ export default function EditarReceita() {
           porcoes: Number(porcoes) || 4,
           videoId: videoId,
         };
+
+        const updatedRemote = await updateReceita(receitaAntiga.id, receitaPayload);
+        store.receitas[index] = updatedRemote || receitaPayload;
 
         localStorage.setItem('data', JSON.stringify(store));
         alert("¡Receta actualizada con éxito!");

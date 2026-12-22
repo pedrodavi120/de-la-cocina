@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import imagem from "../../assets/notebook.webp";
 import styles from "./sobre.module.css";
-import { ChefHat, Send, Sparkles, CheckCircle2, GraduationCap, Code2 } from "lucide-react";
+import { ChefHat, Send, CheckCircle2, GraduationCap } from "lucide-react";
+import { sendContactMessage } from "../../lib/api";
 
 export default function Sobre() {
   const [enviado, setEnviado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [erroEnvio, setErroEnvio] = useState("");
   const [formData, setFormData] = useState({
     nome: "",
     apelido: "",
@@ -12,17 +15,36 @@ export default function Sobre() {
     mensagem: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.nome || !formData.email || !formData.mensagem) {
-      alert("Por favor completa los campos obligatorios.");
+    if (!formData.nome.trim() || !formData.email.trim() || !formData.mensagem.trim()) {
+      setErroEnvio("Por favor completa los campos obligatorios.");
       return;
     }
-    setEnviado(true);
-    setTimeout(() => {
-      setEnviado(false);
-      setFormData({ nome: "", apelido: "", email: "", mensagem: "" });
-    }, 4000);
+
+    setErroEnvio("");
+    setEnviando(true);
+    try {
+      const result = await sendContactMessage({
+        nome: formData.nome.trim(),
+        apelido: formData.apelido.trim(),
+        email: formData.email.trim(),
+        mensagem: formData.mensagem.trim(),
+      });
+
+      if (!result.ok) {
+        setErroEnvio(result.error || "No se pudo enviar el mensaje.");
+        return;
+      }
+
+      setEnviado(true);
+      setTimeout(() => {
+        setEnviado(false);
+        setFormData({ nome: "", apelido: "", email: "", mensagem: "" });
+      }, 4000);
+    } finally {
+      setEnviando(false);
+    }
   };
 
   return (
@@ -55,15 +77,16 @@ export default function Sobre() {
               </div>
             </div>
             <p className={styles.academico_desc}>
-              Desenvolvido com foco na disseminação da cultura gastronômica argentina combinada com as melhores práticas de <strong>Engenharia de Software</strong>: arquitetura orientada a componentes, tipagem estrita, persistência com resiliência offline e princípios ergonômicos de Interação Humano-Computador (IHC).
+              Projeto acadêmico originalmente desenvolvido no <strong>IFRN</strong> (contribuidores originais: <strong>Jose Vine</strong> e <strong>João Victor</strong>) e posteriormente evoluído para uma arquitetura <strong>Full Stack de portfólio</strong> com backend REST em <strong>Java 17 &amp; Spring Boot</strong>, persistência relacional, segurança de uploads e suíte de testes automatizados.
             </p>
             <div className={styles.tags_tecnicas}>
+              <span className={styles.tag_badge}>Java 17</span>
+              <span className={styles.tag_badge}>Spring Boot 3</span>
               <span className={styles.tag_badge}>React 18</span>
               <span className={styles.tag_badge}>TypeScript</span>
-              <span className={styles.tag_badge}>Vite</span>
-              <span className={styles.tag_badge}>CSS Modules</span>
-              <span className={styles.tag_badge}>React Router v7</span>
-              <span className={styles.tag_badge}>Drag & Drop</span>
+              <span className={styles.tag_badge}>JPA / H2 / PostgreSQL</span>
+              <span className={styles.tag_badge}>OpenAPI</span>
+              <span className={styles.tag_badge}>Docker</span>
               <span className={styles.tag_badge}>i18n</span>
             </div>
           </div>
@@ -130,9 +153,15 @@ export default function Sobre() {
                 />
               </div>
 
-              <button type="submit" id={styles.botao} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+              {erroEnvio && (
+                <p role="alert" style={{ color: "#b91c1c", fontSize: "0.875rem", marginBottom: "0.75rem" }}>
+                  {erroEnvio}
+                </p>
+              )}
+
+              <button type="submit" disabled={enviando} id={styles.botao} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
                 <Send size={18} />
-                <span>Enviar mensaje</span>
+                <span>{enviando ? "Enviando..." : "Enviar mensaje"}</span>
               </button>
             </>
           )}

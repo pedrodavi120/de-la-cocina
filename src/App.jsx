@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ScrollToTop from './components/ScrollToTop.tsx';
 import { LanguageProvider } from './context/LanguageContext.tsx';
 import { data } from './lib/data.js';
+import { fetchBootstrap } from './lib/api.ts';
 
 // Rotas com Lazy Loading para otimização de performance e chunk splitting
 const PaginaPrincipal = lazy(() => import('./paginas/paginaprincipal/PaginaPrincipal.tsx'));
@@ -52,25 +53,40 @@ function PageLoader() {
 
 export default function App() {
   useEffect(() => {
-    const storedData = localStorage.getItem('data');
-    if (!storedData) {
-      localStorage.setItem('data', JSON.stringify(data));
-    } else {
-      try {
-        const parsed = JSON.parse(storedData);
-        // Se a quantidade de receitas default aumentou, sincroniza preservando receitas criadas pelo usuário
-        if (!parsed.receitas || parsed.receitas.length < data.receitas.length) {
-          const userCreated = (parsed.receitas || []).filter((r) => r.id > 100);
-          localStorage.setItem('data', JSON.stringify({
-            ...parsed,
-            receitas: [...data.receitas, ...userCreated],
-            ingredientes: data.ingredientes,
-          }));
-        }
-      } catch {
+    const syncLocalFallback = () => {
+      const storedData = localStorage.getItem('data');
+      if (!storedData) {
         localStorage.setItem('data', JSON.stringify(data));
+      } else {
+        try {
+          const parsed = JSON.parse(storedData);
+          if (!parsed.receitas || parsed.receitas.length < data.receitas.length) {
+            const userCreated = (parsed.receitas || []).filter((r) => r.id > 100);
+            localStorage.setItem('data', JSON.stringify({
+              ...parsed,
+              receitas: [...data.receitas, ...userCreated],
+              ingredientes: data.ingredientes,
+            }));
+          }
+        } catch {
+          localStorage.setItem('data', JSON.stringify(data));
+        }
       }
-    }
+    };
+
+    // Garante dados imediatos mesmo antes da resposta da API ou em modo offline
+    syncLocalFallback();
+
+    let cancelled = false;
+    fetchBootstrap().then((remoteData) => {
+      if (!cancelled && remoteData) {
+        localStorage.setItem('data', JSON.stringify(remoteData));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (

@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { data } from '../../lib/data';
-import { formatarIngrediente, formatarTempo } from '../../lib/utils';
+import { formatarIngrediente, formatarTempo, safeImageUrl } from '../../lib/utils';
+import { deleteReceita } from '../../lib/api';
 import styles from './receita.module.css';
 import Carrossel from '../../components/carrossel/Carrossel';
 import YouTubeIframe from '../../components/YoutubeIframe/YoutubeIframe';
@@ -56,10 +57,11 @@ export default function Receita() {
     );
   }
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     const response = window.confirm(`¿Estás seguro de que deseas eliminar la receta "${receita.nome}"?`);
     if (response) {
       try {
+        await deleteReceita(receita.id);
         const stored = localStorage.getItem('data');
         const dados = stored ? JSON.parse(stored) : { ...data };
         dados.receitas = (dados.receitas || []).filter((r: ReceitaType) => r.path !== receita.path);
@@ -204,7 +206,7 @@ export default function Receita() {
                 </div>
                 <span className={styles.ingrediente_text}>{formatarIngrediente(item)}</span>
                 {item.ingrediente?.imagemURL && (
-                  <img src={item.ingrediente.imagemURL} alt={item.ingrediente.nome} className={styles.ingrediente_thumb} />
+                  <img src={safeImageUrl(item.ingrediente.imagemURL, '/imagens/ingredientes/cebolla.webp')} alt={item.ingrediente.nome} className={styles.ingrediente_thumb} />
                 )}
               </div>
             );

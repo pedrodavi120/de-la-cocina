@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { Zoom } from "yet-another-react-lightbox/plugins";
+import { safeImageUrl } from "../../lib/utils";
 
 export default function Carrossel({ imagens }: { imagens: string[] }) {
   const [isZoomOpen, setZoomOpen] = useState(false);
@@ -17,6 +18,8 @@ export default function Carrossel({ imagens }: { imagens: string[] }) {
   if (!imagens || imagens.length === 0) {
     return null;
   }
+
+  const safeImagens = imagens.map((img) => safeImageUrl(img));
 
   return (
     <div style={{ position: "relative", width: "100%", borderRadius: "var(--radius-lg)", overflow: "hidden" }}>
@@ -35,7 +38,7 @@ export default function Carrossel({ imagens }: { imagens: string[] }) {
           backgroundColor: "#121212",
         }}
       >
-        {imagens.map((image, index) => (
+        {safeImagens.map((image, index) => (
           <SwiperSlide key={index}>
             <div
               style={{
@@ -149,7 +152,7 @@ export default function Carrossel({ imagens }: { imagens: string[] }) {
                 <Lightbox
                     open={isZoomOpen}
                     close={() => setZoomOpen(false)}
-                    slides={imagens.map(image => ({ src: image }))}
+                    slides={safeImagens.map(image => ({ src: image }))}
                     plugins={[Zoom]}
                     index={currentIndex}
                     zoom={{ maxZoomPixelRatio: 3 }}

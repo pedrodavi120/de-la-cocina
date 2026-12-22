@@ -15,8 +15,9 @@ dist-ssr
 .env.*
 !.env.example
 
-# Backend
-backend/node_modules/
+# Backend (Java / Spring Boot)
+backend/target/
+backend/data/
 backend/uploads/*
 !backend/uploads/.gitkeep
 

@@ -6,8 +6,8 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import InputPasso from "../../components/inputPasso/inputPasso";
 import { data } from "../../lib/data";
 import { ImagePlus, Trash2, X } from "lucide-react";
-import { formatarHorario, generatePath, gerarIdNumerico } from "../../lib/utils";
-import { uploadImages } from "../../lib/api";
+import { formatarHorario, generatePath, gerarIdNumerico, extractYouTubeId } from "../../lib/utils";
+import { createReceita, uploadImages } from "../../lib/api";
 import { Ingrediente } from "../../lib/types";
 
 export default function CriarReceitas() {
@@ -146,14 +146,7 @@ export default function CriarReceitas() {
       return;
     }
 
-    let videoId = '';
-    if (link.trim()) {
-      const regex = /(?:https?:\/\/(?:www\.)?youtube\.com\/(?:[^\/\n\s]+\/\S+|(?:v|e(?:mbed)?)\/|(?:watch\?v=))([a-zA-Z0-9_-]{11}))/;
-      const match = link.match(regex);
-      if (match && match[1]) {
-        videoId = match[1];
-      }
-    }
+    const videoId = extractYouTubeId(link);
 
     setIsSubmitting(true);
 
@@ -165,7 +158,7 @@ export default function CriarReceitas() {
       } else if (imagePreviews.length > 0) {
         imagensFormatadas = imagePreviews;
       } else {
-        imagensFormatadas = ["/imagens/receitas/locro-criollo.png"];
+        imagensFormatadas = ["/imagens/receitas/pratos_principais.webp"];
       }
 
       const ingredientesFormatados = ingredientes.map(({ nome, quantidade, medicao }) => {
@@ -174,7 +167,7 @@ export default function CriarReceitas() {
           ingrediente: {
             id: achado ? achado.id : gerarIdNumerico(),
             nome: nome,
-            imagemURL: achado ? achado.imagemURL : "/imagens/ingredientes/cebolla.jpg",
+            imagemURL: achado ? achado.imagemURL : "/imagens/ingredientes/cebolla.webp",
             path: achado ? achado.path : generatePath('ingrediente', nome),
           },
           quantidade: Number(quantidade) || 1,
@@ -201,14 +194,17 @@ export default function CriarReceitas() {
         videoId: videoId,
       };
 
+      const createdRemote = await createReceita(novaReceita);
+      const receitaFinal = createdRemote || novaReceita;
+
       const raw = localStorage.getItem('data');
       const store = raw ? JSON.parse(raw) : { ...data };
       store.receitas = store.receitas || [];
-      store.receitas.push(novaReceita);
+      store.receitas.push(receitaFinal);
       localStorage.setItem('data', JSON.stringify(store));
 
       alert("¡Receta guardada con éxito!");
-      navigate(novaReceita.path);
+      navigate(receitaFinal.path);
     } catch (error) {
       console.error("Error al guardar la receta:", error);
       alert("Error al guardar la receta: " + error);

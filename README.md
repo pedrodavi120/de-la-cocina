@@ -1,10 +1,19 @@
-<p align="left">
+<div align="center">
   <img src="docs/logo-badge.png" alt="De La Cocina" width="220" />
-</p>
 
-# De La Cocina
+  <h1>De La Cocina</h1>
 
-Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastronomia tradicional argentina.
+  <p>Plataforma web <strong>Full Stack</strong> para disseminação, catálogo e gestão da gastronomia tradicional argentina.</p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white" alt="Java 17" />
+    <img src="https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot 3.4" />
+    <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" alt="React 18" />
+    <img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" />
+  </p>
+</div>
 
 > **Origem Acadêmica e Evolução para Portfólio**
 > Este projeto nasceu originalmente como um **projeto acadêmico no Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN)** e foi posteriormente **rearquitetado e evoluído para um desenvolvimento Full Stack de portfólio** — substituindo o antigo servidor de upload em Node.js/Express por uma **API REST robusta em Java 17 + Spring Boot 3.4**, persistência relacional (JPA / H2 / PostgreSQL), validação e hardening de segurança, testes automatizados e Docker.
@@ -12,13 +21,6 @@ Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastro
 > **Contribuidores Originais (IFRN):** [@ze-vine](https://github.com/ze-vine) (**José Vine**) e [@joao-victor-f](https://github.com/joao-victor-f) (**João Víctor**).
 >
 > **Repositório Base Original (2024):** [`marmundo/projeto-ensino-2024`](https://github.com/marmundo/projeto-ensino-2024) (fork histórico: [`pedrodavi120/projeto-ensino-2024`](https://github.com/pedrodavi120/projeto-ensino-2024)).
-
-![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot 3.4](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)
-![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ---
 

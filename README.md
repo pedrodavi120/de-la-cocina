@@ -3,7 +3,7 @@
 Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastronomia tradicional argentina.
 
 > **Origem Acadêmica e Evolução para Portfólio**
-> Este projeto nasceu originalmente como um **projeto acadêmico no Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN)** e foi posteriormente **rearquitetado e evoluído para um desenvolvimento Full Stack de portfólio** — substituindo o antigo servidor de upload em Node.js/Express por uma **API REST robusta em Java 17 + Spring Boot 3.4**, persistência relacional (JPA / H2 / PostgreSQL), validação e hardening de segurança, testes automatizados, Docker e CI/CD.
+> Este projeto nasceu originalmente como um **projeto acadêmico no Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN)** e foi posteriormente **rearquitetado e evoluído para um desenvolvimento Full Stack de portfólio** — substituindo o antigo servidor de upload em Node.js/Express por uma **API REST robusta em Java 17 + Spring Boot 3.4**, persistência relacional (JPA / H2 / PostgreSQL), validação e hardening de segurança, testes automatizados e Docker.
 >
 > **Contribuidores Originais (IFRN):** **Jose Vine** e **João Victor**.
 
@@ -85,7 +85,6 @@ flowchart LR
 de-la-cocina/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/         # Templates de bug e feature request
-│   ├── workflows/ci.yml        # Pipeline CI (Frontend + Backend)
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── backend/                    # API REST Java 17 + Spring Boot 3.4
 │   ├── src/main/java/br/edu/ifrn/delacocina/
@@ -141,7 +140,7 @@ de-la-cocina/
 ### Infraestrutura & Qualidade
 - **Docker** (multi-stage builds, runtime non-root no backend e Nginx com CSP no frontend)
 - **Docker Compose** (H2 padrão + profile opcional `postgres`)
-- **GitHub Actions CI** (lint, testes e build de frontend e backend)
+- **Render Blueprint** (`render.yaml`)
 
 ---
 
@@ -292,7 +291,7 @@ Consulte [SECURITY.md](SECURITY.md) para a política de reporte de vulnerabilida
 
 - **Jose Vine** — *Contribuidor original (Projeto Acadêmico IFRN)*
 - **João Victor** — *Contribuidor original (Projeto Acadêmico IFRN)*
-- **Pedro Davi** — *Evolução Full Stack para portfólio (Java 17 / Spring Boot, segurança, testes, Docker e CI)*
+- **Pedro Davi** — *Evolução Full Stack para portfólio (Java 17 / Spring Boot, segurança, testes e Docker)*
 
 ---
 

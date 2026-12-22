@@ -20,7 +20,7 @@
 >
 > **Contribuidores Originais (IFRN):** [@ze-vine](https://github.com/ze-vine) (**José Vine**) e [@joao-victor-f](https://github.com/joao-victor-f) (**João Víctor**).
 >
-> **Repositório Base Original (2024):** [`marmundo/projeto-ensino-2024`](https://github.com/marmundo/projeto-ensino-2024) (fork histórico: [`pedrodavi120/projeto-ensino-2024`](https://github.com/pedrodavi120/projeto-ensino-2024)).
+> **Repositório Base Original (2024):** [`joao-victor-f/receitas-projeto-de-ensino`](https://github.com/joao-victor-f/receitas-projeto-de-ensino).
 
 ---
 

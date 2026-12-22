@@ -26,6 +26,10 @@ services:
         value: /app/uploads
       - key: SPRING_PROFILES_ACTIVE
         value: default
+      - key: APP_WRITE_API_KEY
+        sync: false # Recomendado em produção para proteger POST/PUT/DELETE e uploads
+      - key: APP_RATE_LIMIT_PER_MINUTE
+        value: "60"
 
   - type: web
     name: delacocina-web

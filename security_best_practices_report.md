@@ -8,13 +8,16 @@ A security review was conducted across both the **React 18 / TypeScript frontend
 
 ## High Findings
 
-### SEC-001 — Unauthenticated Mutating, Upload & Contact Endpoints *(Documented Scope / Roadmap)*
-- **Impact:** Any unauthenticated client reaching the API can create, edit, or delete recipes/ingredients, submit contact messages, or consume disk space via repeated uploads.
+### SEC-001 — Unauthenticated Mutating, Upload & Contact Endpoints *(Mitigated)*
+- **Impact:** Any unauthenticated client reaching the API could alter/delete catalog data, spam contact messages, or consume disk space via repeated uploads.
 - **Locations:**
-  - `backend/src/main/java/br/edu/ifrn/delacocina/controller/CatalogoController.java` (lines 58–75, 97–112)
-  - `backend/src/main/java/br/edu/ifrn/delacocina/controller/UploadController.java` (lines 27–32)
-  - `backend/src/main/java/br/edu/ifrn/delacocina/controller/ContatoController.java` (lines 27–31)
-- **Status:** Intentionally left unauthenticated for local portfolio/educational exploration (documented in `SECURITY.md` and `README.md` roadmap). Before exposing publicly, add Spring Security (JWT/OAuth2), rate limiting, and object storage (S3/R2).
+  - `backend/src/main/java/br/edu/ifrn/delacocina/config/WriteApiKeyFilter.java`
+  - `backend/src/main/java/br/edu/ifrn/delacocina/config/RateLimitFilter.java`
+- **Remediation Applied:**
+  - Added `RateLimitFilter` (sliding-window per-IP rate limiting returning HTTP `429` + `Retry-After` on mutating endpoints, uploads, and contact submissions).
+  - Added `WriteApiKeyFilter` (when `APP_WRITE_API_KEY` is set, requires constant-time-validated `X-API-Key` header for `POST`/`PUT`/`DELETE` on recipes, ingredients, and uploads; never embedded in the frontend bundle).
+  - Added Flyway migration `V1__initial_schema.sql` with `spring.jpa.hibernate.ddl-auto=validate`.
+- **Remaining Production Note:** For multi-user deployments, upgrade from shared `X-API-Key` to per-user OAuth2/JWT and move uploads to object storage (S3/R2).
 
 ---
 

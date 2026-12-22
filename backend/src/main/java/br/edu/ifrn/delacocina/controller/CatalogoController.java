@@ -43,6 +43,17 @@ public class CatalogoController {
         return catalogoService.listReceitas(q, categoriaPath);
     }
 
+    @GetMapping("/receitas/paged")
+    @Operation(summary = "Lista recetas paginadas con filtro opcional por texto o categoría")
+    public PageResponseDTO<ReceitaDTO> listReceitasPaged(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) String categoriaPath,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size
+    ) {
+        return catalogoService.listReceitasPaged(q, categoriaPath, page, size);
+    }
+
     @GetMapping("/receitas/{id}")
     @Operation(summary = "Obtiene una receta por ID")
     public ReceitaDTO getReceita(@PathVariable Long id) {

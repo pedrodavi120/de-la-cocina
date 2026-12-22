@@ -123,7 +123,9 @@ de-la-cocina/
 
 ### Backend
 - **Java 17 (LTS)** & **Spring Boot 3.4.4**
-- **Spring Web** (API REST) + **Spring Data JPA / Hibernate**
+- **Spring Web** (API REST) + **Spring Data JPA / Hibernate** + **Flyway** (`V1__initial_schema.sql`, `ddl-auto=validate`)
+- **Spring Cache** (`@Cacheable` / `@CacheEvict` em `bootstrap` e `categorias`)
+- **Segurança defensiva:** `RateLimitFilter` (429 + `Retry-After`), `WriteApiKeyFilter` opcional (`APP_WRITE_API_KEY` com comparação em tempo constante), upload via *magic bytes*
 - **H2 Database** (desenvolvimento/testes) & **PostgreSQL** (profile `prod`)
 - **Jakarta Bean Validation** & RFC 7807 `ProblemDetail`
 - **Springdoc OpenAPI / Swagger UI** (`2.8.5`)
@@ -172,6 +174,7 @@ Com o backend ativo em `http://localhost:8080`:
 | `GET` | `/api/v1/bootstrap` | Retorna categorias, receitas e ingredientes iniciais |
 | `GET` | `/api/v1/categorias` | Lista todas as categorias |
 | `GET` | `/api/v1/receitas` | Lista receitas (filtros opcionais: `q`, `categoriaPath`) |
+| `GET` | `/api/v1/receitas/paged` | Lista receitas paginadas (`page`, `size`, `q`, `categoriaPath`) |
 | `GET` | `/api/v1/receitas/{id}` | Busca receita por ID |
 | `GET` | `/api/v1/receitas/by-path?path=...` | Busca receita por slug/path |
 | `POST` | `/api/v1/receitas` | Cria nova receita |
@@ -303,10 +306,11 @@ Contribuições são bem-vindas! Leia [CONTRIBUTING.md](CONTRIBUTING.md) e siga 
 
 ## Roadmap
 
-- [ ] Autenticação e autorização com Spring Security (JWT / OAuth2)
+- [ ] Autenticação multiusuário com Spring Security (JWT / OAuth2)
 - [ ] Armazenamento de imagens em object storage (S3 / Cloudflare R2)
-- [ ] Paginação e ordenação nos endpoints de listagem
-- [ ] Migrations versionadas com Flyway
+- [x] Paginação nos endpoints de listagem (`/api/v1/receitas/paged`)
+- [x] Migrations versionadas com Flyway (`V1__initial_schema.sql`)
+- [x] Rate limiting por IP (`RateLimitFilter`) e guarda opcional `X-API-Key` (`WriteApiKeyFilter`)
 
 ---
 

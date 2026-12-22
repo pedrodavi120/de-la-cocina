@@ -149,6 +149,21 @@ class CatalogoIntegrationTest {
     }
 
     @Test
+    void pagedReceitasEndpointReturnsMetadata() throws Exception {
+        mockMvc.perform(get("/api/v1/receitas/paged")
+                        .param("page", "0")
+                        .param("size", "3"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content", hasSize(3)))
+                .andExpect(jsonPath("$.page").value(0))
+                .andExpect(jsonPath("$.size").value(3))
+                .andExpect(jsonPath("$.totalElements").value(7))
+                .andExpect(jsonPath("$.totalPages").value(3))
+                .andExpect(jsonPath("$.first").value(true))
+                .andExpect(jsonPath("$.last").value(false));
+    }
+
+    @Test
     void rejectsInvalidVideoId() throws Exception {
         String badVideoBody = """
                 {

@@ -211,8 +211,14 @@ docker compose up --build
 - Backend API: `http://localhost:8080`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 
-Para subir com PostgreSQL opcional:
+Para subir com PostgreSQL opcional, defina as credenciais no `.env` (sem senhas padrão no repositório) e aponte o backend para o banco:
 ```bash
+POSTGRES_PASSWORD="sua-senha-forte" \
+SPRING_PROFILES_ACTIVE=prod \
+SPRING_DATASOURCE_URL="jdbc:postgresql://postgres:5432/delacocina" \
+SPRING_DATASOURCE_USERNAME=delacocina \
+SPRING_DATASOURCE_PASSWORD="sua-senha-forte" \
+SPRING_JPA_DDL_AUTO=update \
 docker compose --profile postgres up --build
 ```
 

@@ -154,7 +154,7 @@ export default function Sobre() {
               </div>
 
               {erroEnvio && (
-                <p role="alert" style={{ color: "#b91c1c", fontSize: "0.875rem", marginBottom: "0.75rem" }}>
+                <p role="alert" className={styles.erro_envio}>
                   {erroEnvio}
                 </p>
               )}

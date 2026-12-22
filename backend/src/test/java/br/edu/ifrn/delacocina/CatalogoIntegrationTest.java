@@ -128,13 +128,34 @@ class CatalogoIntegrationTest {
     }
 
     @Test
-    void rejectsDangerousImageUrlAndInvalidVideoId() throws Exception {
-        String badBody = """
+    void rejectsDangerousImageUrl() throws Exception {
+        String badImageBody = """
                 {
-                  "nome": "Receta Inválida",
+                  "nome": "Receta Imagen Inválida",
                   "categoria": { "titulo": "Carnes", "path": "/receitas/carnes" },
                   "descricao": "Desc",
                   "imagensURL": ["javascript:alert(1)"],
+                  "tempoDePreparacao": "00:10:00",
+                  "porcoes": 1,
+                  "videoId": "ldw_YCjtMfo"
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/receitas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(badImageBody))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail", containsString("imagen")));
+    }
+
+    @Test
+    void rejectsInvalidVideoId() throws Exception {
+        String badVideoBody = """
+                {
+                  "nome": "Receta Video Inválido",
+                  "categoria": { "titulo": "Carnes", "path": "/receitas/carnes" },
+                  "descricao": "Desc",
+                  "imagensURL": ["/imagens/receitas/parrila.webp"],
                   "tempoDePreparacao": "00:10:00",
                   "porcoes": 1,
                   "videoId": "not-valid-video-id!"
@@ -143,7 +164,8 @@ class CatalogoIntegrationTest {
 
         mockMvc.perform(post("/api/v1/receitas")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(badBody))
-                .andExpect(status().isBadRequest());
+                        .content(badVideoBody))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.videoId").exists());
     }
 }

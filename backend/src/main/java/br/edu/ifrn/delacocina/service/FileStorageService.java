@@ -20,14 +20,19 @@ public class FileStorageService {
     private static final long MAX_FILE_SIZE_BYTES = 5L * 1024L * 1024L;
     private static final int MAX_FILES_PER_REQUEST = 10;
 
-    private static final Map<String, String> ALLOWED_MIME_EXTENSIONS = Map.of(
+    private static final Map<String, Set<String>> ALLOWED_MIME_EXTENSIONS = Map.of(
+            "image/jpeg", Set.of(".jpg", ".jpeg"),
+            "image/png", Set.of(".png"),
+            "image/webp", Set.of(".webp"),
+            "image/gif", Set.of(".gif")
+    );
+
+    private static final Map<String, String> CANONICAL_MIME_EXTENSION = Map.of(
             "image/jpeg", ".jpg",
             "image/png", ".png",
             "image/webp", ".webp",
             "image/gif", ".gif"
     );
-
-    private static final Set<String> ALLOWED_EXTENSIONS = Set.of(".jpg", ".jpeg", ".png", ".webp", ".gif");
 
     private final Path uploadRoot;
     private final String publicBaseUrl;
@@ -82,16 +87,17 @@ public class FileStorageService {
                 .map(s -> s.toLowerCase(Locale.ROOT).split(";")[0].trim())
                 .orElse("");
 
-        String extension = ALLOWED_MIME_EXTENSIONS.get(contentType);
-        if (extension == null) {
+        Set<String> validExtensions = ALLOWED_MIME_EXTENSIONS.get(contentType);
+        String extension = CANONICAL_MIME_EXTENSION.get(contentType);
+        if (validExtensions == null || extension == null) {
             throw new InvalidFileException("Formato no soportado. Use JPEG, PNG, WebP o GIF.");
         }
 
         int dotIdx = lowerName.lastIndexOf('.');
         if (dotIdx >= 0) {
             String providedExt = lowerName.substring(dotIdx);
-            if (!ALLOWED_EXTENSIONS.contains(providedExt)) {
-                throw new InvalidFileException("Extensión de archivo no permitida.");
+            if (!validExtensions.contains(providedExt)) {
+                throw new InvalidFileException("La extensión del archivo no coincide con su tipo MIME.");
             }
         }
 
@@ -117,13 +123,13 @@ public class FileStorageService {
     }
 
     private boolean matchesImageMagicBytes(MultipartFile file, String contentType) {
-        byte[] header = new byte[12];
-        int read;
+        byte[] header;
         try (InputStream is = file.getInputStream()) {
-            read = is.read(header);
+            header = is.readNBytes(12);
         } catch (IOException e) {
             return false;
         }
+        int read = header.length;
         if (read < 4) {
             return false;
         }

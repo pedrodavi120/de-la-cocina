@@ -22,6 +22,9 @@ public class SecurityHeadersFilter extends OncePerRequestFilter {
         response.setHeader("X-Frame-Options", "DENY");
         response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
         response.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+        if (request.getRequestURI().startsWith("/uploads/")) {
+            response.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
+        }
         filterChain.doFilter(request, response);
     }
 }

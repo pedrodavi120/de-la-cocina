@@ -2,14 +2,15 @@ import { Categoria, Ingrediente, Receitas } from "./types";
 
 /**
  * Cliente REST central para o backend Java 17 / Spring Boot (De La Cocina API).
- * Mantém fallback transparente para localStorage/DataURL quando a API não está acessível,
- * garantindo execução tanto em modo Full Stack quanto em preview estático offline.
+ * Mantém fallback transparente para localStorage/DataURL apenas quando o backend
+ * está offline (rede inacessível), reportando erros HTTP reais sem mascará-los.
  */
 
 const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, "");
 
 const DEFAULT_TIMEOUT_MS = 4000;
+const ALLOWED_UPLOAD_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 
 export interface BootstrapPayload {
   categorias: Categoria[];
@@ -40,6 +41,20 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutM
   }
 }
 
+async function sendJson<T>(path: string, method: "POST" | "PUT", body: unknown): Promise<T | null> {
+  try {
+    const response = await fetchWithTimeout(`${API_BASE_URL}${path}`, {
+      method,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchBootstrap(): Promise<BootstrapPayload | null> {
   try {
     const response = await fetchWithTimeout(`${API_BASE_URL}/api/v1/bootstrap`, {
@@ -57,33 +72,11 @@ export async function fetchBootstrap(): Promise<BootstrapPayload | null> {
   }
 }
 
-export async function createReceita(receita: Omit<Receitas, "id"> | Receitas): Promise<Receitas | null> {
-  try {
-    const response = await fetchWithTimeout(`${API_BASE_URL}/api/v1/receitas`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(receita),
-    });
-    if (!response.ok) return null;
-    return (await response.json()) as Receitas;
-  } catch {
-    return null;
-  }
-}
+export const createReceita = (receita: Omit<Receitas, "id"> | Receitas): Promise<Receitas | null> =>
+  sendJson<Receitas>("/api/v1/receitas", "POST", receita);
 
-export async function updateReceita(id: number, receita: Partial<Receitas>): Promise<Receitas | null> {
-  try {
-    const response = await fetchWithTimeout(`${API_BASE_URL}/api/v1/receitas/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(receita),
-    });
-    if (!response.ok) return null;
-    return (await response.json()) as Receitas;
-  } catch {
-    return null;
-  }
-}
+export const updateReceita = (id: number, receita: Partial<Receitas>): Promise<Receitas | null> =>
+  sendJson<Receitas>(`/api/v1/receitas/${id}`, "PUT", receita);
 
 export async function deleteReceita(id: number): Promise<boolean> {
   try {
@@ -96,33 +89,11 @@ export async function deleteReceita(id: number): Promise<boolean> {
   }
 }
 
-export async function createIngrediente(ingrediente: Omit<Ingrediente, "id">): Promise<Ingrediente | null> {
-  try {
-    const response = await fetchWithTimeout(`${API_BASE_URL}/api/v1/ingredientes`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(ingrediente),
-    });
-    if (!response.ok) return null;
-    return (await response.json()) as Ingrediente;
-  } catch {
-    return null;
-  }
-}
+export const createIngrediente = (ingrediente: Omit<Ingrediente, "id">): Promise<Ingrediente | null> =>
+  sendJson<Ingrediente>("/api/v1/ingredientes", "POST", ingrediente);
 
-export async function updateIngrediente(id: number, ingrediente: Partial<Ingrediente>): Promise<Ingrediente | null> {
-  try {
-    const response = await fetchWithTimeout(`${API_BASE_URL}/api/v1/ingredientes/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(ingrediente),
-    });
-    if (!response.ok) return null;
-    return (await response.json()) as Ingrediente;
-  } catch {
-    return null;
-  }
-}
+export const updateIngrediente = (id: number, ingrediente: Partial<Ingrediente>): Promise<Ingrediente | null> =>
+  sendJson<Ingrediente>(`/api/v1/ingredientes/${id}`, "PUT", ingrediente);
 
 export async function deleteIngrediente(id: number): Promise<boolean> {
   try {
@@ -135,7 +106,9 @@ export async function deleteIngrediente(id: number): Promise<boolean> {
   }
 }
 
-export async function sendContactMessage(payload: ContatoPayload): Promise<{ ok: boolean; offline?: boolean; error?: string; data?: ContatoResponse }> {
+export async function sendContactMessage(
+  payload: ContatoPayload
+): Promise<{ ok: boolean; offline?: boolean; error?: string; data?: ContatoResponse }> {
   try {
     const response = await fetchWithTimeout(`${API_BASE_URL}/api/v1/contato`, {
       method: "POST",
@@ -154,15 +127,19 @@ export async function sendContactMessage(payload: ContatoPayload): Promise<{ ok:
       error: problem?.detail || "No se pudo enviar el mensaje. Verifica los campos e intenta nuevamente.",
     };
   } catch {
-    return { ok: true, offline: true };
+    // Pillar I: never fake success when the message was not actually delivered
+    return {
+      ok: false,
+      offline: true,
+      error: "Servicio de contacto temporalmente fuera de línea. Inicia el backend Java para enviar tu mensaje.",
+    };
   }
 }
 
 export async function uploadImages(files: File[]): Promise<string[]> {
   if (!files || files.length === 0) return [];
 
-  const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
-  const safeFiles = files.filter((file) => allowedTypes.has(file.type));
+  const safeFiles = files.filter((file) => ALLOWED_UPLOAD_TYPES.has(file.type));
 
   if (safeFiles.length === 0) {
     throw new Error("Solo se permiten imágenes JPEG, PNG, WebP o GIF.");

@@ -24,7 +24,7 @@ public class UploadController {
         this.fileStorageService = fileStorageService;
     }
 
-    @PostMapping(value = {"/api/v1/uploads", "/upload"}, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/api/v1/uploads", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @Operation(summary = "Sube hasta 10 imágenes validadas por MIME y magic bytes")
     public ResponseEntity<UploadResponseDTO> upload(@RequestParam("images") List<MultipartFile> images) {
         List<UploadedFileDTO> files = fileStorageService.storeImages(images);

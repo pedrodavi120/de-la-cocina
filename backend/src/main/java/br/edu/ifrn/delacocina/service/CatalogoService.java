@@ -2,6 +2,7 @@ package br.edu.ifrn.delacocina.service;
 
 import br.edu.ifrn.delacocina.dto.*;
 import br.edu.ifrn.delacocina.dto.ReceitaRequestDTO.ReceitaIngredienteRefDTO;
+import br.edu.ifrn.delacocina.exception.InvalidRequestException;
 import br.edu.ifrn.delacocina.exception.ResourceNotFoundException;
 import br.edu.ifrn.delacocina.model.Categoria;
 import br.edu.ifrn.delacocina.model.Ingrediente;
@@ -13,17 +14,22 @@ import br.edu.ifrn.delacocina.repository.ReceitaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 @Service
 public class CatalogoService {
 
     private static final String DEFAULT_INGREDIENTE_IMG = "/imagens/ingredientes/cebolla.webp";
     private static final String DEFAULT_RECEITA_IMG = "/imagens/receitas/pratos_principais.webp";
+    private static final Pattern SAFE_ENTITY_PATH = Pattern.compile("^/(receita|ingrediente)/[a-z0-9_]+$");
 
     private final CategoriaRepository categoriaRepository;
     private final IngredienteRepository ingredienteRepository;
@@ -71,29 +77,29 @@ public class CatalogoService {
 
     @Transactional(readOnly = true)
     public ReceitaDTO getReceitaByPath(String path) {
-        Receita r = receitaRepository.findByPath(path)
+        Receita receita = receitaRepository.findByPath(path)
                 .orElseThrow(() -> new ResourceNotFoundException("Receta no encontrada para path: " + path));
-        return ReceitaDTO.fromEntity(r);
+        return ReceitaDTO.fromEntity(receita);
     }
 
     @Transactional
     public ReceitaDTO createReceita(ReceitaRequestDTO req) {
-        Receita r = new Receita();
-        applyReceitaRequest(r, req, true);
-        return ReceitaDTO.fromEntity(receitaRepository.save(r));
+        Receita receita = new Receita();
+        applyReceitaRequest(receita, req, true);
+        return ReceitaDTO.fromEntity(receitaRepository.save(receita));
     }
 
     @Transactional
     public ReceitaDTO updateReceita(Long id, ReceitaRequestDTO req) {
-        Receita r = findReceita(id);
-        applyReceitaRequest(r, req, false);
-        return ReceitaDTO.fromEntity(receitaRepository.save(r));
+        Receita receita = findReceita(id);
+        applyReceitaRequest(receita, req, false);
+        return ReceitaDTO.fromEntity(receitaRepository.save(receita));
     }
 
     @Transactional
     public void deleteReceita(Long id) {
-        Receita r = findReceita(id);
-        receitaRepository.delete(r);
+        Receita receita = findReceita(id);
+        receitaRepository.delete(receita);
     }
 
     @Transactional(readOnly = true)
@@ -110,48 +116,48 @@ public class CatalogoService {
 
     @Transactional(readOnly = true)
     public IngredienteDTO getIngredienteByPath(String path) {
-        Ingrediente i = ingredienteRepository.findByPath(path)
+        Ingrediente ingrediente = ingredienteRepository.findByPath(path)
                 .orElseThrow(() -> new ResourceNotFoundException("Ingrediente no encontrado para path: " + path));
-        return IngredienteDTO.fromEntity(i);
+        return IngredienteDTO.fromEntity(ingrediente);
     }
 
     @Transactional
     public IngredienteDTO createIngrediente(IngredienteRequestDTO req) {
         String safeImg = sanitizeImageUrl(req.imagemURL(), DEFAULT_INGREDIENTE_IMG);
-        String path = resolveUniqueIngredientePath(req.path(), req.nome());
-        Ingrediente ing = new Ingrediente(req.nome().trim(), safeImg, path);
-        return IngredienteDTO.fromEntity(ingredienteRepository.save(ing));
+        String path = resolveUniquePath("/ingrediente/", req.path(), req.nome(), ingredienteRepository::existsByPath);
+        Ingrediente ingrediente = new Ingrediente(req.nome().trim(), safeImg, path);
+        return IngredienteDTO.fromEntity(ingredienteRepository.save(ingrediente));
     }
 
     @Transactional
     public IngredienteDTO updateIngrediente(Long id, IngredienteRequestDTO req) {
-        Ingrediente ing = findIngrediente(id);
-        ing.setNome(req.nome().trim());
+        Ingrediente ingrediente = findIngrediente(id);
+        ingrediente.setNome(req.nome().trim());
         if (req.imagemURL() != null && !req.imagemURL().isBlank()) {
-            ing.setImagemURL(sanitizeImageUrl(req.imagemURL(), DEFAULT_INGREDIENTE_IMG));
+            ingrediente.setImagemURL(sanitizeImageUrl(req.imagemURL(), DEFAULT_INGREDIENTE_IMG));
         }
-        return IngredienteDTO.fromEntity(ingredienteRepository.save(ing));
+        return IngredienteDTO.fromEntity(ingredienteRepository.save(ingrediente));
     }
 
     @Transactional
     public void deleteIngrediente(Long id) {
-        Ingrediente ing = findIngrediente(id);
-        receitaRepository.removeIngredienteFromAllReceitas(ing.getId());
-        ingredienteRepository.delete(ing);
+        Ingrediente ingrediente = findIngrediente(id);
+        receitaRepository.removeIngredienteFromAllReceitas(ingrediente.getId());
+        ingredienteRepository.delete(ingrediente);
     }
 
-    private void applyReceitaRequest(Receita r, ReceitaRequestDTO req, boolean isNew) {
+    private void applyReceitaRequest(Receita receita, ReceitaRequestDTO req, boolean isNew) {
         Categoria categoria = resolveCategoria(req.categoria());
-        r.setNome(req.nome().trim());
-        r.setCategoria(categoria);
-        r.setDescricao(req.descricao().trim());
-        r.setTempoDePreparacao(req.tempoDePreparacao().trim());
-        r.setVisaoGeral(req.visaoGeral() == null ? req.descricao().trim() : req.visaoGeral().trim());
-        r.setPorcoes(req.porcoes());
-        r.setVideoId(req.videoId() == null ? "" : req.videoId().trim());
+        receita.setNome(req.nome().trim());
+        receita.setCategoria(categoria);
+        receita.setDescricao(req.descricao().trim());
+        receita.setTempoDePreparacao(req.tempoDePreparacao().trim());
+        receita.setVisaoGeral(req.visaoGeral() == null ? req.descricao().trim() : req.visaoGeral().trim());
+        receita.setPorcoes(req.porcoes());
+        receita.setVideoId(req.videoId() == null ? "" : req.videoId().trim());
 
-        if (isNew || (r.getPath() == null || r.getPath().isBlank())) {
-            r.setPath(resolveUniqueReceitaPath(req.path(), req.nome()));
+        if (isNew || (receita.getPath() == null || receita.getPath().isBlank())) {
+            receita.setPath(resolveUniquePath("/receita/", req.path(), req.nome(), receitaRepository::existsByPath));
         }
 
         List<String> safeImages = new ArrayList<>();
@@ -165,40 +171,31 @@ public class CatalogoService {
         if (safeImages.isEmpty()) {
             safeImages.add(categoria.getFullImagemURL() != null ? categoria.getFullImagemURL() : DEFAULT_RECEITA_IMG);
         }
-        r.getImagensURL().clear();
-        r.getImagensURL().addAll(safeImages);
+        receita.getImagensURL().clear();
+        receita.getImagensURL().addAll(safeImages);
 
-        r.getPassos().clear();
-        if (req.passos() != null) {
-            req.passos().stream()
-                    .map(String::trim)
-                    .filter(s -> !s.isEmpty())
-                    .forEach(r.getPassos()::add);
-        }
+        replaceTrimmedList(receita.getPassos(), req.passos());
+        replaceTrimmedList(receita.getSubstituicoes(), req.substituicoes());
+        replaceTrimmedList(receita.getConselhos(), req.conselhos());
 
-        r.getSubstituicoes().clear();
-        if (req.substituicoes() != null) {
-            req.substituicoes().stream()
-                    .map(String::trim)
-                    .filter(s -> !s.isEmpty())
-                    .forEach(r.getSubstituicoes()::add);
-        }
-
-        r.getConselhos().clear();
-        if (req.conselhos() != null) {
-            req.conselhos().stream()
-                    .map(String::trim)
-                    .filter(s -> !s.isEmpty())
-                    .forEach(r.getConselhos()::add);
-        }
-
-        r.getIngredientes().clear();
+        receita.getIngredientes().clear();
         if (req.ingredientes() != null) {
             for (ReceitaIngredienteRefDTO ref : req.ingredientes()) {
-                Ingrediente ing = resolveIngredienteForReceita(ref.ingrediente());
-                r.getIngredientes().add(new ReceitaIngrediente(r, ing, ref.quantidade(), ref.medicao().trim()));
+                Ingrediente ingrediente = resolveIngredienteForReceita(ref.ingrediente());
+                receita.getIngredientes().add(new ReceitaIngrediente(receita, ingrediente, ref.quantidade(), ref.medicao().trim()));
             }
         }
+    }
+
+    private void replaceTrimmedList(List<String> target, List<String> source) {
+        target.clear();
+        if (source == null) {
+            return;
+        }
+        source.stream()
+                .map(String::trim)
+                .filter(item -> !item.isEmpty())
+                .forEach(target::add);
     }
 
     private Categoria resolveCategoria(ReceitaRequestDTO.CategoriaRefDTO ref) {
@@ -214,7 +211,7 @@ public class CatalogoService {
                 return byTitle.get();
             }
         }
-        throw new IllegalArgumentException("Categoría no encontrada.");
+        throw new InvalidRequestException("Categoría no encontrada.");
     }
 
     private Ingrediente resolveIngredienteForReceita(ReceitaRequestDTO.IngredienteRefDTO ref) {
@@ -236,10 +233,10 @@ public class CatalogoService {
                 return byName.get();
             }
             String safeImg = sanitizeImageUrl(ref.imagemURL(), DEFAULT_INGREDIENTE_IMG);
-            String path = resolveUniqueIngredientePath(ref.path(), ref.nome());
+            String path = resolveUniquePath("/ingrediente/", ref.path(), ref.nome(), ingredienteRepository::existsByPath);
             return ingredienteRepository.save(new Ingrediente(ref.nome().trim(), safeImg, path));
         }
-        throw new IllegalArgumentException("Ingrediente inválido en la receta.");
+        throw new InvalidRequestException("Ingrediente inválido en la receta.");
     }
 
     private Receita findReceita(Long id) {
@@ -259,12 +256,9 @@ public class CatalogoService {
         String trimmed = rawUrl.trim();
         String lower = trimmed.toLowerCase(Locale.ROOT);
         if (lower.startsWith("javascript:") || lower.startsWith("vbscript:") || lower.startsWith("data:image/svg")) {
-            throw new IllegalArgumentException("URL de imagen no permitida por seguridad.");
+            throw new InvalidRequestException("URL de imagen no permitida por seguridad.");
         }
         if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
-            return trimmed;
-        }
-        if (lower.startsWith("https://") || lower.startsWith("http://localhost:") || lower.startsWith("http://127.0.0.1:")) {
             return trimmed;
         }
         if (lower.startsWith("data:image/png;base64,")
@@ -274,30 +268,41 @@ public class CatalogoService {
                 || lower.startsWith("data:image/gif;base64,")) {
             return trimmed;
         }
-        throw new IllegalArgumentException("Esquema de URL de imagen no permitido.");
+
+        try {
+            URI uri = new URI(trimmed);
+            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+            String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(Locale.ROOT);
+            if ("https".equals(scheme) && !host.isEmpty()) {
+                return trimmed;
+            }
+            if ("http".equals(scheme) && ("localhost".equals(host) || "127.0.0.1".equals(host))) {
+                return trimmed;
+            }
+        } catch (URISyntaxException e) {
+            throw new InvalidRequestException("URL de imagen malformada.");
+        }
+
+        throw new InvalidRequestException("Esquema de URL de imagen no permitido.");
     }
 
-    private String resolveUniqueReceitaPath(String providedPath, String name) {
-        if (providedPath != null && providedPath.startsWith("/receita/") && !receitaRepository.existsByPath(providedPath)) {
+    private String resolveUniquePath(
+            String prefix,
+            String providedPath,
+            String name,
+            Predicate<String> existsByPath
+    ) {
+        if (providedPath != null
+                && providedPath.startsWith(prefix)
+                && SAFE_ENTITY_PATH.matcher(providedPath).matches()
+                && !existsByPath.test(providedPath)) {
             return providedPath;
         }
         String slug = toSlug(name);
         String candidate;
         do {
-            candidate = "/receita/" + slug + ThreadLocalRandom.current().nextInt(100000, 999999);
-        } while (receitaRepository.existsByPath(candidate));
-        return candidate;
-    }
-
-    private String resolveUniqueIngredientePath(String providedPath, String name) {
-        if (providedPath != null && providedPath.startsWith("/ingrediente/") && !ingredienteRepository.existsByPath(providedPath)) {
-            return providedPath;
-        }
-        String slug = toSlug(name);
-        String candidate;
-        do {
-            candidate = "/ingrediente/" + slug + ThreadLocalRandom.current().nextInt(100000, 999999);
-        } while (ingredienteRepository.existsByPath(candidate));
+            candidate = prefix + slug + ThreadLocalRandom.current().nextInt(100000, 999999);
+        } while (existsByPath.test(candidate));
         return candidate;
     }
 

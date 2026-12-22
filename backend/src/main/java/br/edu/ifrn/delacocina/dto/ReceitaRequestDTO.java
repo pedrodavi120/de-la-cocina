@@ -11,6 +11,7 @@ public record ReceitaRequestDTO(
         String nome,
 
         @NotNull(message = "La categoría es obligatoria")
+        @Valid
         CategoriaRefDTO categoria,
 
         @NotBlank(message = "La descripción es obligatoria")
@@ -29,6 +30,7 @@ public record ReceitaRequestDTO(
         List<@NotBlank @Size(max = 2000) String> passos,
 
         @Size(max = 220)
+        @Pattern(regexp = "^(/receita/[a-z0-9_]+)?$", message = "Formato de path de receta inválido")
         String path,
 
         List<@Size(max = 1000) String> substituicoes,
@@ -47,19 +49,19 @@ public record ReceitaRequestDTO(
         String videoId
 ) {
     public record CategoriaRefDTO(
-            String titulo,
-            String path
+            @Size(max = 120) String titulo,
+            @Size(max = 200) String path
     ) {}
 
     public record IngredienteRefDTO(
-            Long id,
-            String nome,
-            String imagemURL,
-            String path
+            @Positive Long id,
+            @Size(max = 150) String nome,
+            @Size(max = 1024) String imagemURL,
+            @Size(max = 220) @Pattern(regexp = "^(/ingrediente/[a-z0-9_]+)?$", message = "Formato de path de ingrediente inválido") String path
     ) {}
 
     public record ReceitaIngredienteRefDTO(
-            @NotNull IngredienteRefDTO ingrediente,
+            @NotNull @Valid IngredienteRefDTO ingrediente,
             @NotNull @DecimalMin(value = "0.01", message = "Cantidad debe ser positiva") Double quantidade,
             @NotBlank @Size(max = 60) String medicao
     ) {}

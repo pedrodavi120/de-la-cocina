@@ -81,6 +81,19 @@ class UploadAndContatoIntegrationTest {
     }
 
     @Test
+    void uploadMimeExtensionMismatchIsRejected() throws Exception {
+        MockMultipartFile mismatched = new MockMultipartFile(
+                "images",
+                "fake.jpg",
+                "image/png",
+                VALID_PNG
+        );
+
+        mockMvc.perform(multipart("/api/v1/uploads").file(mismatched))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void contatoValidAndInvalidRequests() throws Exception {
         String valid = """
                 {

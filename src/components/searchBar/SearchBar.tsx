@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import styles from './searchBar.module.css';
 import { Search } from "lucide-react";
 import { Receitas } from "../../lib/types";
+import { safeImageUrl } from "../../lib/utils";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function SearchBar() {
@@ -112,7 +113,7 @@ export default function SearchBar() {
                 <span className={styles.recipe_category}>{receita.categoria?.titulo}</span>
               </div>
               {receita.imagensURL && receita.imagensURL[0] && (
-                <img src={receita.imagensURL[0]} alt={receita.nome} className={styles.imagem_receita} />
+                <img src={safeImageUrl(receita.imagensURL[0])} alt={receita.nome} className={styles.imagem_receita} />
               )}
             </li>
           ))}

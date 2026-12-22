@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="docs/logo-badge.png" alt="De La Cocina" width="220" />
+</p>
+
 # De La Cocina
 
 Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastronomia tradicional argentina.

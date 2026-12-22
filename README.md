@@ -18,6 +18,7 @@ Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastro
 
 ## Sumário
 
+- [Preview (Capturas de Tela)](#preview-capturas-de-tela)
 - [Sobre o Projeto](#sobre-o-projeto)
 - [Arquitetura](#arquitetura)
 - [Stack Tecnológica](#stack-tecnológica)
@@ -25,12 +26,35 @@ Plataforma web **Full Stack** para disseminação, catálogo e gestão da gastro
 - [API REST & Swagger](#api-rest--swagger)
 - [Como Executar Localmente](#como-executar-localmente)
 - [Executar com Docker](#executar-com-docker)
+- [Deploy no Render](#deploy-no-render)
 - [Testes e Qualidade](#testes-e-qualidade)
 - [Segurança](#segurança)
 - [Contribuidores](#contribuidores)
 - [Como Contribuir](#como-contribuir)
 - [Roadmap](#roadmap)
 - [Licença](#licença)
+
+---
+
+## Preview (Capturas de Tela)
+
+### Página Inicial
+![Página inicial — De La Cocina](docs/screenshots/home.png)
+
+| Categorias Gastronômicas | Receitas por Categoria |
+| :----------------------: | :--------------------: |
+| ![Categorias](docs/screenshots/categorias.png) | ![Receitas por categoria](docs/screenshots/receitas.png) |
+
+| Detalhe da Receita (Locro Criollo) | Catálogo de Ingredientes |
+| :--------------------------------: | :----------------------: |
+| ![Detalhe da receita](docs/screenshots/receita-detalhe.png) | ![Ingredientes](docs/screenshots/ingredientes.png) |
+
+| Nova Receita (Formulário CRUD) | Sobre & Origem IFRN |
+| :----------------------------: | :-----------------: |
+| ![Criar receita](docs/screenshots/criar-receita.png) | ![Sobre o projeto](docs/screenshots/sobre.png) |
+
+### Documentação Interativa da API (Swagger UI / OpenAPI 3.1)
+![Swagger UI — De La Cocina API](docs/screenshots/swagger-api.png)
 
 ---
 
@@ -221,6 +245,22 @@ SPRING_DATASOURCE_PASSWORD="sua-senha-forte" \
 SPRING_JPA_DDL_AUTO=update \
 docker compose --profile postgres up --build
 ```
+
+---
+
+## Deploy no Render
+
+O repositório inclui um Blueprint pronto em [`render.yaml`](render.yaml) para subir os dois serviços no Render:
+
+- **Backend (`delacocina-api`):** Docker Web Service (`backend/Dockerfile`), health check em `/actuator/health`.
+- **Frontend (`delacocina-web`):** Static Site (`npm ci && npm run build`, publicação em `dist/`, rewrite SPA `/* -> /index.html`).
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://dashboard.render.com/blueprint/new?repo=https://github.com/pedrodavi120/de-la-cocina)
+
+**Observações importantes sobre o plano gratuito do Render:**
+- O sistema de arquivos do Web Service gratuito é **efêmero**: o banco H2 local e os uploads em `/app/uploads` são reiniciados em redeploys ou *spin-down*. Para persistência real, ative `SPRING_PROFILES_ACTIVE=prod` com PostgreSQL gerenciado e use object storage (S3/R2) para uploads.
+- Após inatividade, o *cold start* da JVM Spring Boot leva cerca de **30–60 segundos**.
+- Após criar os serviços, configure `VITE_API_BASE_URL`, `APP_CORS_ALLOWED_ORIGINS` e `APP_PUBLIC_BASE_URL` com as URLs `*.onrender.com` geradas.
 
 ---
 

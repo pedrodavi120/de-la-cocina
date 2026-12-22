@@ -1,0 +1,52 @@
+# Render Blueprint — De La Cocina (Full Stack)
+# Deploy: https://dashboard.render.com/blueprint/new?repo=https://github.com/pedrodavi120/de-la-cocina
+#
+# IMPORTANTE (Free Tier):
+# - O sistema de arquivos do Web Service gratuito é efêmero (dados H2 e uploads locais são reiniciados no redeploy/spin-down).
+# - Para persistência real em produção, conecte um banco PostgreSQL gerenciado usando SPRING_PROFILES_ACTIVE=prod
+#   e SPRING_DATASOURCE_URL / SPRING_DATASOURCE_USERNAME / SPRING_DATASOURCE_PASSWORD.
+# - O primeiro acesso após inatividade no plano gratuito leva ~30–60s (cold start da JVM).
+
+services:
+  - type: web
+    name: delacocina-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: APP_CORS_ALLOWED_ORIGINS
+        sync: false # Defina a URL do frontend no Render (ex: https://delacocina-web.onrender.com)
+      - key: APP_PUBLIC_BASE_URL
+        sync: false # Defina a URL pública desta API (ex: https://delacocina-api.onrender.com)
+      - key: APP_UPLOAD_DIR
+        value: /app/uploads
+      - key: SPRING_PROFILES_ACTIVE
+        value: default
+
+  - type: web
+    name: delacocina-web
+    runtime: static
+    plan: free
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false # Defina a URL pública da API (ex: https://delacocina-api.onrender.com)
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

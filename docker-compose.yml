@@ -40,7 +40,7 @@ services:
     environment:
       POSTGRES_DB: delacocina
       POSTGRES_USER: ${POSTGRES_USER:-delacocina}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required when using the postgres profile}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
